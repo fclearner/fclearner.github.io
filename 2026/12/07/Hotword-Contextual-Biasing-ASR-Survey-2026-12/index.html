@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/AlanFangicon32X32.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/AlanFangicon16X16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"alanfangblog.com","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":true,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在通用语音识别榜单上，现代端到端 ASR 和语音大模型（Speech LLM）的字错率已经压得很低；但只要放进真实业务里，用户念出一个人名、项目代号、医学缩写或中英混杂的新词，模型依然很容易把它听成高频同音词。把热词表直接塞进 Prompt 看似简单，可一旦词表涨到几千上万条，模型要么干脆无视提示，要么开始“见词就抄”，把原本正常的普通词也强行改写成热词。 这两个现象概括了 2025–2026 年">
+<meta property="og:type" content="article">
+<meta property="og:title" content="热词 ASR（Contextual Biasing）近期论文综述：从浅融合与动态词表，到检索增强与强化学习对齐">
+<meta property="og:url" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/index.html">
+<meta property="og:site_name" content="AlanFangBlog">
+<meta property="og:description" content="在通用语音识别榜单上，现代端到端 ASR 和语音大模型（Speech LLM）的字错率已经压得很低；但只要放进真实业务里，用户念出一个人名、项目代号、医学缩写或中英混杂的新词，模型依然很容易把它听成高频同音词。把热词表直接塞进 Prompt 看似简单，可一旦词表涨到几千上万条，模型要么干脆无视提示，要么开始“见词就抄”，把原本正常的普通词也强行改写成热词。 这两个现象概括了 2025–2026 年">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-07T11:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T11:11:18.296Z">
+<meta property="article:author" content="Alan Fang">
+<meta property="article:tag" content="ASR">
+<meta property="article:tag" content="Contextual Biasing">
+<meta property="article:tag" content="Hotword">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="RL">
+<meta property="article:tag" content="Speech">
+<meta property="article:tag" content="Speech LLM">
+<meta property="article:tag" content="Survey">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/","path":"2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/","title":"热词 ASR（Contextual Biasing）近期论文综述：从浅融合与动态词表，到检索增强与强化学习对齐"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>热词 ASR（Contextual Biasing）近期论文综述：从浅融合与动态词表，到检索增强与强化学习对齐 | AlanFangBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AlanFangBlog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A6%81%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">要解决的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%8C%83%E5%BC%8F%E6%BC%94%E8%BF%9B%EF%BC%9A%E4%BB%8E%E4%BC%A0%E7%BB%9F%E5%81%8F%E7%BD%AE%E5%88%B0-Speech-LLM-%E6%97%B6%E4%BB%A3%E7%9A%84%E5%88%86%E6%B0%B4%E5%B2%AD"><span class="nav-number">2.</span> <span class="nav-text">范式演进：从传统偏置到 Speech LLM 时代的分水岭</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BB%E7%BA%BF%E5%88%A4%E6%96%AD"><span class="nav-number">3.</span> <span class="nav-text">主线判断</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A3%80%E7%B4%A2%E8%8C%83%E5%9B%B4%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8F%A3%E5%BE%84"><span class="nav-number">4.</span> <span class="nav-text">检索范围与证据口径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%BA%E6%96%87%E5%9C%B0%E5%9B%BE%EF%BC%9A15-%E7%AF%87%E6%A0%B8%E5%BF%83%E8%AE%BA%E6%96%87%E4%B8%8E-2-%E4%BB%BD%E5%B7%A5%E4%B8%9A%E6%8A%A5%E5%91%8A%E5%88%86%E5%88%AB%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88"><span class="nav-number">5.</span> <span class="nav-text">论文地图：15 篇核心论文与 2 份工业报告分别解决什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%A4%A7%E8%AF%8D%E8%A1%A8%E6%A3%80%E7%B4%A2%E4%B8%8E%E5%80%99%E9%80%89%E5%8E%8B%E7%BC%A9%EF%BC%885-%E7%AF%87%EF%BC%89"><span class="nav-number">5.1.</span> <span class="nav-text">一、大词表检索与候选压缩（5 篇）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%A8%A1%E5%9E%8B%E5%86%85%E5%8C%96%E3%80%81%E7%9F%AD%E8%AF%AD%E7%BA%A7%E6%BF%80%E6%B4%BB%E4%B8%8E%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%AF%B9%E9%BD%90%EF%BC%884-%E7%AF%87%EF%BC%89"><span class="nav-number">5.2.</span> <span class="nav-text">二、模型内化、短语级激活与强化学习对齐（4 篇）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%AE%9E%E6%97%B6%E6%B5%81%E5%BC%8F%E3%80%81%E8%AF%AD%E7%A0%81%E8%BD%AC%E6%8D%A2%E3%80%81%E5%A4%9A%E4%BA%BA%E9%87%8D%E5%8F%A0%E4%B8%8E%E5%A4%9A%E8%BD%AE%E4%B8%8A%E4%B8%8B%E6%96%87%EF%BC%884-%E7%AF%87%EF%BC%89"><span class="nav-number">5.3.</span> <span class="nav-text">三、实时流式、语码转换、多人重叠与多轮上下文（4 篇）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%AF%84%E6%B5%8B%E5%9F%BA%E5%87%86%E3%80%81%E5%AE%9E%E8%AF%81%E5%AF%B9%E7%85%A7%E4%B8%8E%E5%B7%A5%E4%B8%9A%E7%95%8C%E6%96%B9%E6%A1%88%EF%BC%882-%E7%AF%87-2-%E4%BB%BD%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">四、评测基准、实证对照与工业界方案（2 篇 + 2 份技术报告）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%AF%E7%BA%BF%E4%B8%80%EF%BC%9A%E5%A4%A7%E8%AF%8D%E8%A1%A8%E6%A3%80%E7%B4%A2%E4%B8%8E%E5%80%99%E9%80%89%E5%8E%8B%E7%BC%A9%E2%80%94%E2%80%94%E6%8A%8A%E2%80%9C%E5%8D%81%E4%B8%87%E7%83%AD%E8%AF%8D%E2%80%9D%E5%8E%8B%E6%88%90%E2%80%9C%E5%8D%81%E5%87%A0%E4%B8%AA%E9%AB%98%E4%BF%A1%E5%99%AA%E6%AF%94%E5%80%99%E9%80%89%E2%80%9D"><span class="nav-number">6.</span> <span class="nav-text">路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-BR-ASR-%E4%B8%8E-CLAR%EF%BC%9A%E8%B7%A8%E6%A8%A1%E6%80%81%E5%8F%8C%E5%A1%94%E5%A6%82%E4%BD%95%E8%B7%A8%E8%BF%87%E2%80%9C%E5%8D%81%E4%B8%87%E8%AF%8D%E8%A1%A8%E2%80%9D%E5%92%8C%E2%80%9C%E7%9F%AD%E5%AE%9E%E4%BD%93%E7%A8%80%E9%87%8A%E2%80%9D"><span class="nav-number">6.1.</span> <span class="nav-text">1. BR-ASR 与 CLAR：跨模态双塔如何跨过“十万词表”和“短实体稀释”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-TTS-%E5%90%8C%E6%A8%A1%E6%80%81%E6%89%93%E5%88%86-vs-%E5%85%8D%E8%AE%AD%E7%BB%83-CTC-Viterbi-%E4%B8%8E%E8%AF%AF%E5%B7%AE%E6%84%9F%E7%9F%A5%E6%A3%80%E7%B4%A2"><span class="nav-number">6.2.</span> <span class="nav-text">2. TTS 同模态打分 vs 免训练 CTC-Viterbi 与误差感知检索</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%AF%E7%BA%BF%E4%BA%8C%EF%BC%9A%E5%86%85%E5%8C%96%E4%B8%8E%E5%AF%B9%E9%BD%90%E2%80%94%E2%80%94%E4%BB%8E%E5%AD%90%E8%AF%8D%E5%88%87%E7%A2%8E%E3%80%81%E8%BF%87%E5%81%8F%E7%BD%AE%E5%88%B0%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%A5%96%E5%8A%B1%E8%AE%BE%E8%AE%A1"><span class="nav-number">7.</span> <span class="nav-text">路线二：内化与对齐——从子词切碎、过偏置到强化学习奖励设计</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%9F%AD%E8%AF%AD%E7%BA%A7%E5%8A%A8%E6%80%81%E8%AF%8D%E8%A1%A8%EF%BC%9A%E6%8A%8A%E5%AE%8C%E6%95%B4%E7%83%AD%E8%AF%8D%E5%BD%93%E6%88%90%E2%80%9C%E4%B8%8D%E5%8F%AF%E5%88%86%E5%89%B2%E7%9A%84%E5%8E%9F%E5%AD%90%E2%80%9D"><span class="nav-number">7.1.</span> <span class="nav-text">1. 短语级动态词表：把完整热词当成“不可分割的原子”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%AF%B9%E9%BD%90%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88-RLBR-%E5%92%8C-GLCLAP-GRPO-%E8%83%BD%E5%90%8C%E6%97%B6%E5%8E%8B%E4%BD%8E-B-WER-%E4%B8%94%E4%B8%8D%E4%BC%A4-U-WER"><span class="nav-number">7.2.</span> <span class="nav-text">2. 强化学习对齐：为什么 RLBR 和 GLCLAP+GRPO 能同时压低 B-WER 且不伤 U-WER</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%91%86%E8%84%B1-G2P-%E4%BE%9D%E8%B5%96%EF%BC%9A%E7%94%A8%E5%B8%B8%E8%A7%81%E8%AF%8D%E5%8F%91%E9%9F%B3%E7%BA%BF%E7%B4%A2%E5%81%9A%E5%A3%B0%E5%AD%A6%E9%94%9A%E7%82%B9"><span class="nav-number">7.3.</span> <span class="nav-text">3. 摆脱 G2P 依赖：用常见词发音线索做声学锚点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%AF%E7%BA%BF%E4%B8%89%EF%BC%9A%E8%B5%B0%E5%90%91%E7%9C%9F%E5%AE%9E%E8%BE%B9%E7%95%8C%E2%80%94%E2%80%94%E6%B5%81%E5%BC%8F%E4%BD%8E%E5%BB%B6%E8%BF%9F%E3%80%81%E8%AF%AD%E7%A0%81%E8%BD%AC%E6%8D%A2%E3%80%81%E5%A4%9A%E4%BA%BA%E9%87%8D%E5%8F%A0%E4%B8%8E%E5%A4%9A%E8%BD%AE%E5%AF%B9%E8%AF%9D"><span class="nav-number">8.</span> <span class="nav-text">路线三：走向真实边界——流式低延迟、语码转换、多人重叠与多轮对话</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%9E%E6%97%B6%E6%B5%81%E5%BC%8F%E7%83%AD%E8%AF%8D%EF%BC%9AStreaming-CTC-WS-%E5%A6%82%E4%BD%95%E8%B7%A8%E8%B6%8A-Chunk-%E8%BE%B9%E7%95%8C"><span class="nav-number">8.1.</span> <span class="nav-text">1. 实时流式热词：Streaming CTC-WS 如何跨越 Chunk 边界</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%AD%E8%8B%B1%E6%B7%B7%E8%AF%B4%E4%B8%8E%E8%AF%AD%E7%A0%81%E8%BD%AC%E6%8D%A2%EF%BC%9ALLM-HB-%E4%B8%BA%E4%BD%95%E8%A6%81%E6%98%BE%E5%BC%8F%E8%A1%A5%E2%80%9C%E8%AF%AD%E8%A8%80%E6%84%9F%E7%9F%A5%E2%80%9D"><span class="nav-number">8.2.</span> <span class="nav-text">2. 中英混说与语码转换：LLM-HB 为何要显式补“语言感知”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%A4%9A%E4%BA%BA%E9%87%8D%E5%8F%A0%E4%B8%8E%E5%A4%9A%E8%BD%AE%E5%AF%B9%E8%AF%9D%EF%BC%9A%E7%83%AD%E8%AF%8D%E4%B8%8D%E5%8F%AA%E6%98%AF%E2%80%9C%E9%9D%99%E6%80%81%E8%AF%8D%E8%A1%A8%E2%80%9D"><span class="nav-number">8.3.</span> <span class="nav-text">3. 多人重叠与多轮对话：热词不只是“静态词表”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%AF%E7%BA%BF%E5%9B%9B%EF%BC%9A%E5%AE%9E%E8%AF%81%E5%AF%B9%E7%85%A7%E4%B8%8E%E5%9F%BA%E5%87%86%E2%80%94%E2%80%94%E4%B8%93%E7%94%A8%E5%81%8F%E7%BD%AE-vs-Speech-LLM-Prompt%EF%BC%8C%E8%B0%81%E6%9B%B4%E5%8F%AF%E9%9D%A0%EF%BC%9F"><span class="nav-number">9.</span> <span class="nav-text">路线四：实证对照与基准——专用偏置 vs Speech LLM Prompt，谁更可靠？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-ContextASR-Bench%EF%BC%9A%E6%8B%86%E5%BC%80%E2%80%9C%E4%B8%96%E7%95%8C%E7%9F%A5%E8%AF%86%E2%80%9D%E5%92%8C%E2%80%9C%E7%BB%86%E7%B2%92%E5%BA%A6%E8%AF%8D%E8%A1%A8%E2%80%9D"><span class="nav-number">9.1.</span> <span class="nav-text">1. ContextASR-Bench：拆开“世界知识”和“细粒度词表”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Huber-Waibel%EF%BC%882026-08%EF%BC%89%EF%BC%9ASpeech-LLM-%E7%9A%84%E4%B8%89%E5%A4%A7%E8%84%86%E5%BC%B1%E7%82%B9"><span class="nav-number">9.2.</span> <span class="nav-text">2. Huber &amp; Waibel（2026-08）：Speech LLM 的三大脆弱点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%B0%8F%E6%8A%BD%E8%B1%A1"><span class="nav-number">10.</span> <span class="nav-text">最小抽象</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E6%A0%B7%E6%9C%AC%E6%8E%A8%E6%BC%94"><span class="nav-number">11.</span> <span class="nav-text">小样本推演</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E9%97%AD%E7%8E%AF"><span class="nav-number">12.</span> <span class="nav-text">工程闭环</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%8D%E8%A1%A8%E6%9E%84%E9%80%A0%EF%BC%9A%E5%88%AB%E5%8F%AA%E5%9C%A8%E2%80%9C%E5%BF%85%E4%B8%AD%E7%83%AD%E8%AF%8D%E2%80%9D%E7%9A%84%E6%B8%A9%E6%9F%94%E6%95%B0%E6%8D%AE%E4%B8%8A%E8%AE%AD%E7%BB%83"><span class="nav-number">12.1.</span> <span class="nav-text">1. 数据与词表构造：别只在“必中热词”的温柔数据上训练</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%AF%84%E6%B5%8B%E7%9F%A9%E9%98%B5%EF%BC%9A%E5%85%88%E9%94%81-U-WER-%E9%80%80%E5%8C%96%E9%A2%84%E7%AE%97%EF%BC%8C%E5%86%8D%E6%AF%94-B-WER-%E5%92%8C%E6%97%B6%E5%BB%B6"><span class="nav-number">12.2.</span> <span class="nav-text">2. 评测矩阵：先锁 U-WER 退化预算，再比 B-WER 和时延</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E8%90%BD%E5%9C%B0%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE%EF%BC%9A%E6%8C%89%E4%B8%9A%E5%8A%A1%E7%BA%A6%E6%9D%9F%E5%8C%B9%E9%85%8D%E8%B7%AF%E7%BA%BF"><span class="nav-number">12.3.</span> <span class="nav-text">3. 落地选型建议：按业务约束匹配路线</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B4%E6%8E%A5%E7%BB%93%E8%AE%BA"><span class="nav-number">13.</span> <span class="nav-text">直接结论</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Alan Fang</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">43</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">categories</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">56</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Alan Fang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AlanFangBlog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="热词 ASR（Contextual Biasing）近期论文综述：从浅融合与动态词表，到检索增强与强化学习对齐 | AlanFangBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          热词 ASR（Contextual Biasing）近期论文综述：从浅融合与动态词表，到检索增强与强化学习对齐
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-12-07 19:30:00 / Modified: 19:11:18" itemprop="dateCreated datePublished" datetime="2026-12-07T19:30:00+08:00">2026-12-07</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在通用语音识别榜单上，现代端到端 ASR 和语音大模型（Speech LLM）的字错率已经压得很低；但只要放进真实业务里，用户念出一个人名、项目代号、医学缩写或中英混杂的新词，模型依然很容易把它听成高频同音词。把热词表直接塞进 Prompt 看似简单，可一旦词表涨到几千上万条，模型要么干脆无视提示，要么开始“见词就抄”，把原本正常的普通词也强行改写成热词。</p>
+<p>这两个现象概括了 2025–2026 年热词 ASR（Contextual Biasing）研究的核心转向：<strong>把热词送进模型已经不是难题，真正困难的是在超大词表下精准筛出相关候选、在不伤通用词的前提下稳定激活热词，并把能力扩展到实时流式、语码转换与多轮对话场景。</strong></p>
+<p>本文整理截至 <strong>2026 年 12 月 7 日</strong>公开可核验的 <strong>15 篇 2025–2026 年核心论文</strong>与 <strong>2 份工业级 Speech-LLM 技术报告</strong>，并回顾 CLAS、TCPGen、SeACo-Paraformer 与离线 CTC-WS 等前置基线。全文沿着“大词表检索压缩—内化与强化学习对齐—流式与复杂场景边界—实证对照与评测”展开，梳理方法机制、实验口径与工程落地路径。</p>
+<span id="more"></span>
+
+<h2 id="要解决的问题"><a href="#要解决的问题" class="headerlink" title="要解决的问题"></a>要解决的问题</h2><p>热词 ASR（学术界更常称 Contextual Biasing 或 Rare-Word Recognition）的目标，是在不重训或少改动主识别模型的前提下，利用外部先验词表或上下文信息，提高人名、地名、缩写、领域术语与新造词的识别准确率。</p>
+<p>真正做上线时，系统同时面对四个彼此牵制的约束：</p>
+<table>
+<thead>
+<tr>
+<th>约束维度</th>
+<th>典型失败现象</th>
+<th>只看整体 WER 会漏掉什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>热词召回（偏置有效）</td>
+<td>长尾专名仍被识别为常见同音词</td>
+<td>罕见词在全句占比极低，全错时整体 WER 变化也很小</td>
+</tr>
+<tr>
+<td>通用词保真（防过偏置）</td>
+<td>说话人并未提到热词，模型却强行套用词表里的近似词</td>
+<td>热词召回上升的同时，无热词样本出现大量误替换</td>
+</tr>
+<tr>
+<td>规模与时延（大词表扩展）</td>
+<td>词表从 50 词涨到 2,000 乃至 20 万词，延迟暴涨、效果崩塌</td>
+<td>小词表演示漂亮，接入全库实体后上下文溢出或干扰过载</td>
+</tr>
+<tr>
+<td>真实条件泛化</td>
+<td>缺发音词典（无 G2P）、流式跨块切词、中英混说、多轮纠错</td>
+<td>干净朗读集表现优异，进入自发口语与实时链路后显著退化</td>
+</tr>
+</tbody></table>
+<p>阅读热词论文前，先把最容易混淆的评测口径对齐：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义与关注对象</th>
+<th>阅读论文时必须核对的细节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WER &#x2F; CER</td>
+<td>整句词错率 &#x2F; 字错率</td>
+<td>不能单独证明热词有效，常作为“是否拖垮通用能力”的底线指标</td>
+</tr>
+<tr>
+<td>B-WER（Biased WER）</td>
+<td>仅在目标偏置词集合上计算的错误率</td>
+<td>词表规模 <code>N</code>（如 100 &#x2F; 500 &#x2F; 1,000 &#x2F; 2,000 &#x2F; 200,000）与每句命中热词占比不同，数字不可直接横比</td>
+</tr>
+<tr>
+<td>U-WER（Unbiased WER）</td>
+<td>仅在非偏置普通词上计算的错误率</td>
+<td>检验“过偏置（over-biasing）”的核心指标；理想情况是 B-WER 大降且 U-WER 不恶化</td>
+</tr>
+<tr>
+<td>KER &#x2F; Entity F1</td>
+<td>关键词错误率 &#x2F; 命名实体精确率与召回率</td>
+<td>需要同时看 Precision 与 Recall，避免用激进替换刷高召回却毁掉精确率</td>
+</tr>
+<tr>
+<td>MER（Mixed Error Rate）</td>
+<td>语码转换中按字（如中文）+ 按词（如英文）混合计算的错误率</td>
+<td>需区分整体 MER 与跨语种热词子集表现</td>
+</tr>
+</tbody></table>
+<p>一个常见误区是把“词表里有这个词且句子里真出现了”当成唯一测试条件。<strong>如果评测集里每句话都必然命中热词，模型只要学会“尽可能往词表里硬套”，就能在指标上占便宜；真正的压力测试必须包含大量无关干扰词和完全不含热词的空样本。</strong></p>
+<h2 id="范式演进：从传统偏置到-Speech-LLM-时代的分水岭"><a href="#范式演进：从传统偏置到-Speech-LLM-时代的分水岭" class="headerlink" title="范式演进：从传统偏置到 Speech LLM 时代的分水岭"></a>范式演进：从传统偏置到 Speech LLM 时代的分水岭</h2><p>在进入 2025–2026 年论文之前，有必要把此前四代代表范式放在同一张坐标系里。它们并没有被完全淘汰，反而各自变成了今天新架构里的子模块：</p>
+<table>
+<thead>
+<tr>
+<th>阶段 &#x2F; 代表工作</th>
+<th>核心机制</th>
+<th>优点</th>
+<th>主要瓶颈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浅融合 &#x2F; WFST（Shallow Fusion）</td>
+<td>解码束搜索阶段在语言模型或词图上给热词路径加分</td>
+<td>无需重训声学模型，部署直接</td>
+<td>权重难调，过重易过偏置，且难捕捉端到端声学—语义联合特征</td>
+</tr>
+<tr>
+<td>神经深偏置：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1808.02480">CLAS，2018</a></td>
+<td>增加短语编码器与多头偏置注意力，让解码器动态注意热词列表</td>
+<td>端到端联合优化，支持无词表与有词表切换</td>
+<td>词表扩大后注意力分布被稀释，计算量随词表线性增长</td>
+</tr>
+<tr>
+<td>前缀树指针：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2109.00627">TCPGen，2021</a></td>
+<td>用前缀树约束当前步合法热词子词，通过指针生成概率与主模型插值</td>
+<td>显著增强大词表可扩展性，减少无效候选竞争</td>
+<td>需要改造解码路径并联合训练，对子词切分敏感</td>
+</tr>
+<tr>
+<td>非自回归语义对齐：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.03266">SeACo-Paraformer，2023</a></td>
+<td>冻结 Paraformer 主干，外挂偏置编码&#x2F;解码模块做声学—语义对齐</td>
+<td>工业界高并发、低时延友好，不伤主模型基础能力</td>
+<td>依赖特定非自回归架构，面对开放自由格式背景文本不够灵活</td>
+</tr>
+<tr>
+<td>离线词检测：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2406.07096">CTC-WS，2024</a></td>
+<td>在 CTC 对数后验上用紧凑上下文图直接检测并替换热词片段</td>
+<td>免重训、速度快、即插即用，兼容 CTC &#x2F; Transducer</td>
+<td>原始版本依赖整句后验，无法直接用于低延迟流式链路</td>
+</tr>
+<tr>
+<td>新范式：Speech LLM + 检索 + RL（2025–2026）</td>
+<td>前端按声学&#x2F;误差&#x2F;CTC 筛出高相关候选，后端通过 Prompt、动态词表或 RL 对齐解码</td>
+<td>兼顾世界知识、自由格式上下文与十万级词表扩展</td>
+<td>提示词脆弱（受干扰词数量与顺序影响）、易过偏置、延迟预算更紧</td>
+</tr>
+</tbody></table>
+<p>可以看出，Speech LLM 并没有让热词问题“靠一句 Prompt 自动消失”。它把旧时代“声学模型记不住生僻词”的问题，转化成了新时代的两个新问题：<strong>怎么在十万级词库里挑出真正该放进 Prompt 的十几个词</strong>，以及<strong>怎么让大模型在声学证据与语言先验冲突时听得进音频、又用得准热词</strong>。</p>
+<h2 id="主线判断"><a href="#主线判断" class="headerlink" title="主线判断"></a>主线判断</h2><p>综合 2025–2026 年的 15 篇核心论文与 2 份工业界技术报告，我认为近期热词 ASR 已经收敛出四条清晰主线：</p>
+<p>第一，<strong>大词表热词的胜负手已经前移到“候选检索与压缩层”</strong>。直接把数百上千词塞给 Speech LLM 会同时引发计算膨胀、注意力分散与过偏置；新工作正围绕“如何在不丢声学细节的前提下把词表压缩 99% 以上”展开竞争，形成了双塔对比检索、CIF 局部对齐、误差感知选择性查表和免训练 CTC-Viterbi 筛词四条路线。</p>
+<p>第二，<strong>Prompt + SFT 正在遇到天花板，强化学习后训练（GRPO &#x2F; RLBR &#x2F; GSPO）成为偏置对齐的新核心</strong>。监督微调对每个 token 一视同仁，难以精准平衡“热词必须拼对（B-WER）”与“普通词不能乱改（U-WER）”。以 RLBR 和 GLCLAP+GRPO 为代表的工作，直接把热词编辑误差写进序列级奖励，用极小代价显著拉开热词与通用词的平衡前沿。</p>
+<p>第三，<strong>研究假设正从“干净朗读单句 + 现成 G2P 词典”走向真实生产边界</strong>。无 G2P 常见词声学线索、跨 chunk 状态传递的流式 CTC-WS、面向中英混说的语言感知 MoE 偏置、多人重叠语音偏置，以及保留前轮原始音频的多模态上下文，都在逐个拆掉理想实验室前提。</p>
+<p>第四，<strong>专用偏置机制与原生 Speech LLM Prompt 并非谁取代谁，而是互补分工</strong>。实证对比清晰表明：Speech LLM 强在朗读语音和世界知识补全，但面对自发口语、高干扰词表和词序扰动时明显比专用偏置脆弱。工程上最稳健的形态往往是“轻量声学&#x2F;检索过滤 + 对齐后的解码模型”。</p>
+<p>这是本文对近期工作的综合判断。各篇论文使用的数据集（LibriSpeech、AISHELL、WenetSpeech、ASRU2019、Earnings-21 及行业专域）、词表构造方式与基座模型不同，下文逐项注明口径，不跨设定拼凑“总榜”。</p>
+<h2 id="检索范围与证据口径"><a href="#检索范围与证据口径" class="headerlink" title="检索范围与证据口径"></a>检索范围与证据口径</h2><p>检索截至 <strong>2026 年 12 月 7 日</strong>，围绕 contextual biasing、hotword ASR、Speech LLM biasing、bias retrieval、CTC word spotting、reinforcement learning ASR 等关键词，核验 arXiv、ISCA Archive（Interspeech 2025）、ICASSP 2026 公开记录与官方项目页。</p>
+<p>主表纳入 2025 年 5 月至 2026 年 10 月公开的 <strong>15 篇代表性核心论文</strong>，外加 <strong>Fun-ASR</strong> 与 <strong>Qwen3-ASR</strong> 两份工业界技术报告作为工程参照；CLAS、TCPGen、SeACo-Paraformer 与离线 CTC-WS 列为前置背景，不重复计入近期核心数。文中引用的实验数字均来自对应论文公开报告，本次未做本地重训或复跑；方法机制与实验口径严格区分于本文的工程推论与排障建议。</p>
+<h2 id="论文地图：15-篇核心论文与-2-份工业报告分别解决什么"><a href="#论文地图：15-篇核心论文与-2-份工业报告分别解决什么" class="headerlink" title="论文地图：15 篇核心论文与 2 份工业报告分别解决什么"></a>论文地图：15 篇核心论文与 2 份工业报告分别解决什么</h2><h3 id="一、大词表检索与候选压缩（5-篇）"><a href="#一、大词表检索与候选压缩（5-篇）" class="headerlink" title="一、大词表检索与候选压缩（5 篇）"></a>一、大词表检索与候选压缩（5 篇）</h3><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>论文 &#x2F; 工作</th>
+<th>核心机制</th>
+<th>实验口径与需保留的边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025-05 &#x2F; IS25</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.19179">BR-ASR</a></td>
+<td>语音—热词对比学习 + 动态课程学习抑同音混淆，免微调接入 SpeechLLM</td>
+<td>LibriSpeech 上从 2,000 词扩至 200,000 词验证；仍需独立训练检索器</td>
+</tr>
+<tr>
+<td>2025-08 &#x2F; IS25</td>
+<td><a target="_blank" rel="noopener" href="https://www.isca-archive.org/interspeech_2025/hou25_interspeech.html">Ranking and Selection of Bias Words</a></td>
+<td>TTS 将热词合成为音频，用预训练音频编码器 + cross-attention 打分并选 Top-k</td>
+<td>LibriSpeech 下选 Top-50 降 B-WER 超 40%；依赖热词 TTS 合成质量与离线&#x2F;缓存构建成本</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.25460">CLAR</a></td>
+<td>无时间戳监督下用 CIF 切分单调 token 声学边界，再做长度感知局部滑窗检索</td>
+<td>解决全局池化稀释短实体的问题；仍为独立训练双塔且主要面向离线整句检索</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.30694">Error-Aware Selective Retrieval</a></td>
+<td>免训练：SpeechLLM 一遍转写并定位疑似专词错误区间，仅对错误区间查词典后二遍重识别</td>
+<td>覆盖医疗、空管、金融三域；依赖模型自身定位错误区间的召回率，且引入二遍推理延迟</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.27867">VISH-ASR</a></td>
+<td>免训练：在帧级 CTC 后验上用共享前缀树做帧同步 Viterbi 局部对齐筛词（M-VISH &#x2F; Bi-MVISH）</td>
+<td>避免一编离散文本丢声学信息；要求链路可访问高质量帧级 CTC 后验</td>
+</tr>
+</tbody></table>
+<h3 id="二、模型内化、短语级激活与强化学习对齐（4-篇）"><a href="#二、模型内化、短语级激活与强化学习对齐（4-篇）" class="headerlink" title="二、模型内化、短语级激活与强化学习对齐（4 篇）"></a>二、模型内化、短语级激活与强化学习对齐（4 篇）</h3><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>论文 &#x2F; 工作</th>
+<th>核心机制</th>
+<th>实验口径与需保留的边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025-05 &#x2F; IS25</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.23077">Dynamic Vocabulary Prediction &amp; Activation</a></td>
+<td>编码器侧把整条热词短语作为动态词表单一单元预测，配 bias loss 与置信度激活解码</td>
+<td>LibriSpeech 与 WenetSpeech 上短语 WER 相对降超 72%；需训练期改编码器侧动态词表头</td>
+</tr>
+<tr>
+<td>2025-12</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.21828">GLCLAP + GRPO</a></td>
+<td>鲁棒增强与模糊匹配的 GLCLAP 召回 top-k 热词 + GRPO 任务奖励联合优化 KER 与句级精度</td>
+<td>在中文命名实体集与通用集同时检验；两阶段模块需分别维护与调参</td>
+</tr>
+<tr>
+<td>2026-01 &#x2F; ICASSP 26</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2601.13409">RLBR</a></td>
+<td>偏置词偏好奖励 + Reference-Aware 轨迹扩展的 GRPO，面向 Speech LLM 上下文偏置</td>
+<td>LibriSpeech <code>N=100/500/1000</code> 显著降 B-WER 且保 U-WER；目前主验证仍在英文朗读语料</td>
+</tr>
+<tr>
+<td>2026-04 &#x2F; ICASSP 26</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.12398">Common Word Cues &amp; Position Prediction</a></td>
+<td>用局部发音相近的常见词替代 G2P 音素作为声学提示，并联合预测偏置词位置</td>
+<td>较基线降 16.3% 偏置词错误且泛化到域外；常见词映射表的构建质量影响生僻词上限</td>
+</tr>
+</tbody></table>
+<h3 id="三、实时流式、语码转换、多人重叠与多轮上下文（4-篇）"><a href="#三、实时流式、语码转换、多人重叠与多轮上下文（4-篇）" class="headerlink" title="三、实时流式、语码转换、多人重叠与多轮上下文（4 篇）"></a>三、实时流式、语码转换、多人重叠与多轮上下文（4 篇）</h3><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>论文 &#x2F; 工作</th>
+<th>核心机制</th>
+<th>实验口径与需保留的边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025-06 &#x2F; IS25</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.12059">CMT-LLM</a></td>
+<td>面向鸡尾酒会式多人重叠语音，将稀有实体过滤与多说话人 LLM-ASR 联合建模</td>
+<td>把热词推向多说话人混合音频；计算与分离难度高于单人场景</td>
+</tr>
+<tr>
+<td>2026-05</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2605.18222">Streaming CTC-WS</a></td>
+<td>跨块 Stateful Token Passing + 增量提交机制，将免重训 CTC-WS 扩展到流式 ASR</td>
+<td>适配 FastConformer 等流式模型；仍受限于前缀稳定等待时间与解码提交窗口取舍</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.19765">MM-ContextASR</a></td>
+<td>将前轮原始用户语音与助手文本交错输入 LLM-ASR，打破纯文本历史中的实体错误传播</td>
+<td>覆盖 5 类受控多轮场景；历史音频保留会增加长上下文音频 token 开销</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.16579">LLM-HB</a></td>
+<td>MoE Adaptor + 辅助语言预测头 + LLM Prompt 热词偏置，专攻语码转换 ASR</td>
+<td>ASRU2019（15 干扰词）MER 降至 5.85%；更大干扰词表（百&#x2F;千级）表现待进一步验证</td>
+</tr>
+</tbody></table>
+<h3 id="四、评测基准、实证对照与工业界方案（2-篇-2-份技术报告）"><a href="#四、评测基准、实证对照与工业界方案（2-篇-2-份技术报告）" class="headerlink" title="四、评测基准、实证对照与工业界方案（2 篇 + 2 份技术报告）"></a>四、评测基准、实证对照与工业界方案（2 篇 + 2 份技术报告）</h3><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>论文 &#x2F; 报告</th>
+<th>核心贡献</th>
+<th>工程参考价值与边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025-07</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2507.05727">ContextASR-Bench</a></td>
+<td>40,000 条样本、300,000+ 命名实体、10+ 领域；区分无上下文 &#x2F; 粗领域 &#x2F; 细热词三模式</td>
+<td>首次大规模把“世界知识”与“细粒度词表偏置”拆开评测</td>
+</tr>
+<tr>
+<td>2026-08</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2608.05759">How to Recognize New Words</a></td>
+<td>系统比较 Whisper 专用偏置与原生 Prompt Speech LLM 的收益、泛化与提示敏感度</td>
+<td>揭示 Speech LLM 对自发口语、干扰词数和词表顺序脆弱的关键证据</td>
+</tr>
+<tr>
+<td>2025-09（报告）</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.12508">Fun-ASR Technical Report</a></td>
+<td>工业界典型两阶段方案：一编 CTC 假设 -&gt; 音素&#x2F;子词编辑距离 RAG 召回热词 -&gt; LLM 解码</td>
+<td>工程链路透明、易接入现有词表；依赖一编 CTC 假设质量与发音词典覆盖</td>
+</tr>
+<tr>
+<td>2026-01（报告）</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2601.21337">Qwen3-ASR Technical Report</a></td>
+<td>原生支持自由格式文本上下文（词表&#x2F;背景段落），并结合 GSPO 等序列级 RL 抑制指令幻觉</td>
+<td>使用门槛最低；超大词库场景仍需配合前置检索避免塞爆提示词</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”"><a href="#路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”" class="headerlink" title="路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”"></a>路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”</h2><p>当业务词库里躺着几万个商品 SKU、医生姓名或金融标的名称时，任何端到端模型都不可能靠“全量注入”正常工作。2025–2026 年的检索路线围绕一个核心矛盾展开：<strong>粗筛太弱会漏掉目标词，粗筛太宽会把大量同音干扰词放进后端解码器。</strong></p>
+<p>五篇代表工作刚好给出了五种不同的声学—文本对齐思路：</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>代表工作</th>
+<th>匹配空间</th>
+<th>是否需要训练检索器</th>
+<th>如何应对“短实体稀释 &#x2F; 一编丢词”</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>语音—文本对比 + 动态课程</td>
+<td>BR-ASR</td>
+<td>共享跨模态向量空间</td>
+<td>需要</td>
+<td>动态课程学习专门引入难负例，压制同音混淆</td>
+</tr>
+<tr>
+<td>TTS 语音—语音打分</td>
+<td>Hou et al. (IS25)</td>
+<td>同模态音频表征空间</td>
+<td>需要（打分网络）</td>
+<td>把文本热词经 TTS 转成音频，直接做跨注意力声学相似匹配</td>
+</tr>
+<tr>
+<td>CIF 局部 token 对齐</td>
+<td>CLAR</td>
+<td>帧级聚合后的单调 token 序列</td>
+<td>需要</td>
+<td>放弃整句全局池化，用 CIF 边界 + 长度感知滑窗锁住短实体</td>
+</tr>
+<tr>
+<td>误差定位 + 选择性查表</td>
+<td>Yamashita et al.</td>
+<td>一编文本假设 + 音素相似检索</td>
+<td><strong>免训练</strong></td>
+<td>让 SpeechLLM 自己标出“可能错的专词区间”，大幅减少查词典次数</td>
+</tr>
+<tr>
+<td>帧级 CTC-Viterbi 筛词</td>
+<td>VISH-ASR</td>
+<td>帧级 CTC 后验矩阵</td>
+<td><strong>免训练</strong></td>
+<td>绕过离散一编文本，直接在连续声学后验上用前缀树做局部 Viterbi 对齐</td>
+</tr>
+</tbody></table>
+<h3 id="1-BR-ASR-与-CLAR：跨模态双塔如何跨过“十万词表”和“短实体稀释”"><a href="#1-BR-ASR-与-CLAR：跨模态双塔如何跨过“十万词表”和“短实体稀释”" class="headerlink" title="1. BR-ASR 与 CLAR：跨模态双塔如何跨过“十万词表”和“短实体稀释”"></a>1. BR-ASR 与 CLAR：跨模态双塔如何跨过“十万词表”和“短实体稀释”</h3><p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.19179">BR-ASR</a>（Interspeech 2025）把大词表偏置做成即插即用的前置检索模块，不需要微调下游 SpeechLLM。它用语音—热词对比学习拉近音频与对应偏置词的表征，并通过<strong>动态课程学习</strong>在训练中逐步提高同音&#x2F;近音负样本难度，减少声音相近词的误召回。</p>
+<p>它在 LibriSpeech 上的可扩展性数字非常具有参考价值：在常规 2,000 词表下，test-clean &#x2F; test-other 的 B-WER 达到 <strong>2.8% &#x2F; 7.1%</strong>（相对基线提升约 45%）；当词库扩大 100 倍至 <strong>200,000 词</strong>时，test-other 上的总体 WER 与 B-WER 绝对退化分别仅为 <strong>0.3% 与 2.9%</strong>，剪枝率高达 <strong>99.99%</strong>，单次查询耗时约 <strong>20 ms</strong>。这组实验说明，只要检索层剪枝足够干净，下游 SpeechLLM 并不需要为超大词表买单。</p>
+<p>但全局向量匹配有一个结构性短板：一句 10 秒的音频里，目标热词可能只占 0.4 秒，整句全局池化会把短实体的声学特征严重稀释。2026 年 3 月的 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.25460">CLAR</a> 正是针对这个痛点。它不依赖强对齐时间戳标注，而是在双塔语音编码器上接入 <strong>CIF（Continuous Integrate-and-Fire）</strong>，通过单调积分自动切出与文本 token 数量对齐的局部声学单元，再按候选热词长度做局部滑窗匹配；训练损失同时包含<strong>全局对比损失 + 局部片段对比损失 + CIF 数量约束</strong>。消融实验表明，去掉局部片段损失与 CIF 约束、退回纯全局对比时，短实体召回（如 R@1）明显下滑。</p>
+<h3 id="2-TTS-同模态打分-vs-免训练-CTC-Viterbi-与误差感知检索"><a href="#2-TTS-同模态打分-vs-免训练-CTC-Viterbi-与误差感知检索" class="headerlink" title="2. TTS 同模态打分 vs 免训练 CTC-Viterbi 与误差感知检索"></a>2. TTS 同模态打分 vs 免训练 CTC-Viterbi 与误差感知检索</h3><p>如果业务热词经常出现罕见英文缩写或跨领域新词，跨模态文本编码器可能根本没见过它的拼写规律。上海交大团队在 Interspeech 2025 的 <a target="_blank" rel="noopener" href="https://www.isca-archive.org/interspeech_2025/hou25_interspeech.html">Ranking and Selection of Bias Words</a> 走了一条很巧妙的旁路：离线用 TTS 把候选热词合成成“热词音频”，再用预训练音频编码器把待识别语音和热词音频映射到同一声学空间，通过 cross-attention + 卷积打分器输出相关性，只保留 Top-k（如 Top-50）送给下游 ASR（如 Contextual Whisper）。在 LibriSpeech 上，这一过滤步骤让 B-WER 相比直接塞入完整词表下降超过 <strong>40%</strong>。工程上它的前提也很明确：热词库需要相对稳定或支持异步预合成缓存，否则在线 TTS 成本过高。</p>
+<p>而 2026 年下半年最值得关注的，是两篇**完全免训练（training-free）**的检索新思路：</p>
+<ul>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.30694">Training-Free Error-Aware Selective Retrieval</a></strong>（2026-09）瞄准的是传统两阶段 RAG “每个词都要查一遍发音词典”的冗余开销。它让同一个预训练 SpeechLLM 第一遍先输出初始转写并定位疑似专词出错的 <strong>error spans</strong>，只拿这些局部区间去外部词典检索发音相近术语，最后把初稿与精准召回词一起送回同一模型做二遍重识别。在<strong>医疗、空管（ATC）和金融</strong>三个垂直领域，这套免训练流程都稳定降低了 WER。它的风险点也很直观：如果第一遍 SpeechLLM 极其自信地把专名错听成一个语义通顺的普通词，误差定位模块可能漏检；同时两遍解码天然增加端到端延迟，更适合离线转写或高价值合规场景。</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.27867">VISH-ASR</a></strong>（2026-10）则直击“一编假设过滤”的根本缺陷——只要第一遍解码把生僻词听错了，离散文本里就已经丢失了真实的声学发音证据。VISH-ASR 直接在<strong>帧级 CTC 后验矩阵</strong>上做免训练的局部约束对齐搜索：用共享前缀树组织数千热词，通过帧同步 Viterbi 配合有界 top-K 剪枝（<strong>M-VISH</strong>）快速算出每条热词的声学支撑分，并进一步扩展出结合反向声学证据的 <strong>Bi-MVISH</strong>。论文报告 M-VISH 相对强学习型检索基线最高取得 <strong>+11.7% 绝对 Best-F1 提升</strong>，在 2,000 候选词规模下检索延迟比传统假设过滤降低 <strong>75.2%</strong>。对已经具备 CTC 分支或辅助 CTC 头的系统来说，这是一条无需训练额外双塔、又能保住底层声学证据的高性价比路径。</li>
+</ul>
+<hr>
+<h2 id="路线二：内化与对齐——从子词切碎、过偏置到强化学习奖励设计"><a href="#路线二：内化与对齐——从子词切碎、过偏置到强化学习奖励设计" class="headerlink" title="路线二：内化与对齐——从子词切碎、过偏置到强化学习奖励设计"></a>路线二：内化与对齐——从子词切碎、过偏置到强化学习奖励设计</h2><p>检索层把候选从上万个压到了十几个，问题只解决了一半。送到后端解码器之后，仍然有三种典型翻车：</p>
+<ol>
+<li><strong>子词切碎</strong>：一个完整专名被拆成多个 BPE 子词后，前半段偏置成功、后半段又滑回高频词。</li>
+<li><strong>忽略或过偏置</strong>：SFT 微调后的 Speech LLM 在训练分布上很难把控“何时该采纳热词、何时该无视干扰词”。</li>
+<li><strong>发音知识缺失</strong>：面对生造词、品牌名或小语种专名，如果没有现成 G2P 发音词典，模型根本不知道文字和声音如何对应。</li>
+</ol>
+<h3 id="1-短语级动态词表：把完整热词当成“不可分割的原子”"><a href="#1-短语级动态词表：把完整热词当成“不可分割的原子”" class="headerlink" title="1. 短语级动态词表：把完整热词当成“不可分割的原子”"></a>1. 短语级动态词表：把完整热词当成“不可分割的原子”</h3><p>西北工业大学在 Interspeech 2025 提出的 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.23077">Dynamic Vocabulary Prediction and Activation</a> 专门解决子词切碎问题。传统深偏置把热词拆成独立子词逐个加权，容易出现拼写残缺；该工作在编码器侧把每条热词短语建模为动态词表中的一个整体离散单元，通过专门的 <strong>bias loss</strong> 从帧级输出扩展出短语级预测，再配合 <strong>confidence-activated decoding（置信度激活解码）</strong>，只有在置信度过阈值时才整体激活并输出完整短语，同时抑制误触发。</p>
+<p>论文在 LibriSpeech 上报告总体 WER 相对下降 <strong>28.31%</strong>、热词短语 WER 相对下降 <strong>72.04%</strong>；在中文 WenetSpeech 上总体 WER 相对下降 <strong>23.49%</strong>、热词短语 WER 相对下降 <strong>75.69%</strong>。它清晰地提示了一个建模原则：<strong>热词在语义和业务上都是短语级实体，尽可能在激活判定上保持短语完整性，能明显减少“只对一半”的拼写错误。</strong></p>
+<h3 id="2-强化学习对齐：为什么-RLBR-和-GLCLAP-GRPO-能同时压低-B-WER-且不伤-U-WER"><a href="#2-强化学习对齐：为什么-RLBR-和-GLCLAP-GRPO-能同时压低-B-WER-且不伤-U-WER" class="headerlink" title="2. 强化学习对齐：为什么 RLBR 和 GLCLAP+GRPO 能同时压低 B-WER 且不伤 U-WER"></a>2. 强化学习对齐：为什么 RLBR 和 GLCLAP+GRPO 能同时压低 B-WER 且不伤 U-WER</h3><p>2025 年底到 2026 年初，热词 ASR 最具代表性的突破来自将 <strong>GRPO 类序列级强化学习</strong> 引入 Speech LLM 上下文偏置。原因很简单：标准交叉熵 SFT 对句子里每个 token 施加均等损失，但一条 20 字的语音里热词往往只有 2 个字；为了压住热词误差去增大热词数据比例，又容易破坏模型原有的通用语音分布。</p>
+<p>微软 Core AI 发表于 ICASSP 2026 的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2601.13409">RLBR</a></strong>（Reinforcement Learning with Biasing Rewards）给出了非常干净的形式化方案，包含两个关键组件：</p>
+<ol>
+<li><strong>偏置词偏好奖励（Biasing Words Preferred Reward）</strong>：在计算采样输出 <code>o_i</code> 与参考文本 <code>o*</code> 的编辑距离奖励时，显式加重偏置词上的匹配收益&#x2F;错误惩罚：<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">r_i = -EditDist(o*, o_i) + lambda * BiasMatchOrWeightedGain(o*, o_i)</span><br></pre></td></tr></table></figure>
+这样模型在优化整句转写质量（保 U-WER）的同时，对是否准确产出目标偏置词（降 B-WER）获得明确梯度信号。</li>
+<li><strong>Reference-Aware 轨迹扩展</strong>：在标准 GRPO 中，面对极冷门的专名，如果组内采样的全部候选轨迹 <code>O</code> 都没拼对这个热词，组内相对优势（group advantage）就会缺乏有效区分度，导致探索停滞。RLBR 把真实参考文本 <code>o*</code> 直接并入采样组 <code>O+ = {O, o*}</code>，强行打开冷门词的正向探索空间并稳定策略更新。</li>
+</ol>
+<p>在 LibriSpeech 960h 上，面对不同规模的偏置词表，RLBR 报告的 B-WER 结果如下（<code>test-clean / test-other</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>偏置词表规模 N</th>
+<th>RLBR 报告 B-WER（test-clean &#x2F; test-other）</th>
+<th>核心对比结论（作者报告）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>N &#x3D; 100</td>
+<td>0.59% &#x2F; 2.11%</td>
+<td>显著优于 SFT 基线，且不损害 U-WER</td>
+</tr>
+<tr>
+<td>N &#x3D; 500</td>
+<td>1.09% &#x2F; 3.24%</td>
+<td>跨规模稳定保持低偏置错误率</td>
+</tr>
+<tr>
+<td>N &#x3D; 1,000</td>
+<td>1.36% &#x2F; 4.04%</td>
+<td>相对 SFT 基线 B-WER 降低 28.2%–44.3%</td>
+</tr>
+</tbody></table>
+<p>消融实验同时验证：去掉 Reference-Aware 机制或退回普通均匀 WER 奖励后，偏置性能都会明显回落。</p>
+<p>同期，阿里通义实验室的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.21828">GLCLAP + GRPO</a></strong>（2025-12）则把“前端检索 + 后端 GRPO”打通成了端到端两阶段框架：第一阶段在全局—局部对比音文预训练模型 GLCLAP 上加入鲁棒性数据增强与模糊匹配，从大词表召回紧凑的 top-k 候选；第二阶段以 Prompt 形式送入 LLM-ASR，并用任务驱动的 GRPO 奖励联合优化 <strong>KER（关键词错误率）</strong> 与句级转写精度，在 AISHELL-1-NE 等中文实体集大幅压低 KER 的同时，在 LibriSpeech、WenetSpeech 等通用集上保住了基线精度。</p>
+<p>工业界公开报告也在印证同一方向：<strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.12508">Fun-ASR 技术报告</a></strong> 走的是“一编 CTC 假设 -&gt; 音素&#x2F;子词编辑距离 RAG 召回 -&gt; LLM 解码”的可控工程管线；而 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2601.21337">Qwen3-ASR 技术报告</a></strong> 则强调原生支持任意自由格式文本上下文（词表、背景段落皆可），并通过 GSPO 等序列级强化学习对齐来压制指令跟随跑偏与幻觉。两者的分野本质上是<strong>显式检索工程控制</strong>与<strong>端到端上下文对齐能力</strong>的权衡。</p>
+<h3 id="3-摆脱-G2P-依赖：用常见词发音线索做声学锚点"><a href="#3-摆脱-G2P-依赖：用常见词发音线索做声学锚点" class="headerlink" title="3. 摆脱 G2P 依赖：用常见词发音线索做声学锚点"></a>3. 摆脱 G2P 依赖：用常见词发音线索做声学锚点</h3><p>很多工业团队在多语种或新造词场景里最头疼的是维护 G2P（字素到音素）词典——品牌名、人名、混拼词经常在词典里查不到。IBM 在 ICASSP 2026 的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.12398">Common Word Cues and Bias Word Position Prediction</a></strong> 给出了一个不需要显式音素系统的新思路：</p>
+<ul>
+<li>为目标偏置词寻找若干<strong>局部发音相近的常见词</strong>作为声学线索，借助 Speech LLM 原本就熟知的常见词发音—文字关联，间接告诉模型这个陌生词“听起来像什么”；</li>
+<li>引入多输出学习模块<strong>预测偏置词在输出序列中的出现位置</strong>，提升模型对偏置词定位与替换的鲁棒性。</li>
+</ul>
+<p>论文报告该方法相比基线减少了 <strong>16.3%</strong> 的偏置词错误，并在域外数据上保持了有效增益。这条思路对缺乏完善 G2P 工程基础设施的小语种或生造品牌名场景尤其有启发，但需要留意一个工程前提：<strong>常见词线索的构造质量决定了上限</strong>——若映射出的常见词发音跨度太远，反而可能引入新的同音干扰。</p>
+<hr>
+<h2 id="路线三：走向真实边界——流式低延迟、语码转换、多人重叠与多轮对话"><a href="#路线三：走向真实边界——流式低延迟、语码转换、多人重叠与多轮对话" class="headerlink" title="路线三：走向真实边界——流式低延迟、语码转换、多人重叠与多轮对话"></a>路线三：走向真实边界——流式低延迟、语码转换、多人重叠与多轮对话</h2><p>真实语音交互很少是“单人安静环境下录完一整句再识别”。2025–2026 年有四篇极具代表性的工作，把热词偏置推向了过去最容易被回避的四个落地边界。</p>
+<h3 id="1-实时流式热词：Streaming-CTC-WS-如何跨越-Chunk-边界"><a href="#1-实时流式热词：Streaming-CTC-WS-如何跨越-Chunk-边界" class="headerlink" title="1. 实时流式热词：Streaming CTC-WS 如何跨越 Chunk 边界"></a>1. 实时流式热词：Streaming CTC-WS 如何跨越 Chunk 边界</h3><p>离线 CTC-WS 虽然快且免重训，但必须等整句音频结束拿到完整后验矩阵才能搜索替换。实时会议字幕、语音助手和坐席辅助等场景等不起整句结束。台湾师范大学团队的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2605.18222">Streaming CTC-WS</a></strong>（2026-05）把它改造为真正的流式即插即用模块，核心是两项机制：</p>
+<ol>
+<li><strong>跨块有状态令牌传递（Stateful Token Passing）</strong>：在连续音频块之间保留活跃的热词匹配路径状态，解决一个热词刚好横跨两个 chunk 边界而被截断漏检的问题；</li>
+<li><strong>增量提交机制（Incremental Commitment Mechanism）</strong>：把已确认不会被未来帧改写的前缀立即锁定输出，仅暂缓处于活跃匹配中的不确定尾部区间，在实时延迟与“屏幕文本反复闪烁改写”之间建立可控边界。</li>
+</ol>
+<p>这种方法无需修改或重训 FastConformer 等流式主干模型，直接在线覆盖贪心解码的对应帧区间。对实时语音系统而言，它提醒我们必须把<strong>热词命中率</strong>与**流式提交延迟 &#x2F; 文本回退闪烁率（flicker）**放在一起评测，而不能只看最终整句 WER。</p>
+<h3 id="2-中英混说与语码转换：LLM-HB-为何要显式补“语言感知”"><a href="#2-中英混说与语码转换：LLM-HB-为何要显式补“语言感知”" class="headerlink" title="2. 中英混说与语码转换：LLM-HB 为何要显式补“语言感知”"></a>2. 中英混说与语码转换：LLM-HB 为何要显式补“语言感知”</h3><p>在中英夹杂（Code-Switching）场景里，英文专业热词嵌入在中文句子中时，声学编码器容易受母语声学惯性牵引，把英文专名硬译成中文近音字（例如把英文模型名听成一串中文同音词）。</p>
+<p>上海交大、科大讯飞与武大团队在 2026 年 10 月提出的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2610.16579">LLM-HB</a></strong> 专门面向 CS-ASR 热词偏置：在语音编码器之后引入 <strong>MoE Adaptor</strong> 区分不同语种的声学表征，再加一个<strong>辅助语言预测头</strong>与 ASR 主目标联合训练，显式强化语种切换边界的判别力，最后结合 LoRA 微调的 LLM（如 Qwen 变体）通过 Prompt 注入热词。在 ASRU2019 语码转换测试集（15 个干扰热词设置）上，LLM-HB 将 MER 降至 <strong>5.85%</strong>（相对基线降低 <strong>20.30%</strong>）。需要保留的边界是：该实验的干扰词表规模偏小（15 词），若放进数百上千条中英混合热词，仍需叠加路线一中的检索压缩层。</p>
+<h3 id="3-多人重叠与多轮对话：热词不只是“静态词表”"><a href="#3-多人重叠与多轮对话：热词不只是“静态词表”" class="headerlink" title="3. 多人重叠与多轮对话：热词不只是“静态词表”"></a>3. 多人重叠与多轮对话：热词不只是“静态词表”</h3><ul>
+<li><strong>多人重叠语音（<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.12059">CMT-LLM</a>，Interspeech 2025）</strong>：在多人同时发声的鸡尾酒会场景里，模型既要分清不同说话人的转写流，又要对稀有实体做偏置。CMT-LLM 通过过滤相关稀有实体注入 LLM prompt，证明上下文偏置与多说话人转写可以在统一 Speech LLM 框架内协同，但也暴露出重叠语音下声学置信度下降会放大实体误替换风险。</li>
+<li><strong>多轮对话中的多模态上下文（<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.19765">MM-ContextASR</a>，2026-09）</strong>：在真实多轮语音对话里，用户第一轮说了一个生僻人名，如果系统一编识别错成同音字，并把<strong>错误文本</strong>写入历史上下文，下一轮用户再次提及或试图纠正时，纯文本历史反而会把错误一路固化下去（错误传播），而且丢失了说话人口音和原始发音特征。MM-ContextASR 把前几轮的<strong>原始用户语音与助手文本按时间交错输入</strong>，训练时历史仅作条件、损失只算当前轮转写，并在五类受控场景（无关历史、隐式上下文、显式上下文、用户纠正、重复错误）上构建了 MM-ContextASR Bench。在 Qwen3-Omni、Step-Audio-2-mini 等模型上的验证表明，保留原始历史语音能在实体召回与“前轮出错后的纠偏”上显著优于纯文本历史。这把“热词”的定义从静态词单扩展成了<strong>动态演化的多模态对话现场</strong>。</li>
+</ul>
+<hr>
+<h2 id="路线四：实证对照与基准——专用偏置-vs-Speech-LLM-Prompt，谁更可靠？"><a href="#路线四：实证对照与基准——专用偏置-vs-Speech-LLM-Prompt，谁更可靠？" class="headerlink" title="路线四：实证对照与基准——专用偏置 vs Speech LLM Prompt，谁更可靠？"></a>路线四：实证对照与基准——专用偏置 vs Speech LLM Prompt，谁更可靠？</h2><p>很多工程团队最直接的问题是：<strong>既然现在已经有了强 Speech LLM，直接把热词写进 Prompt 不就行了吗？还需要保留专门的上下文偏置架构或检索器吗？</strong></p>
+<p>两项 2025–2026 年的实证研究给出了非常扎实的答案：</p>
+<h3 id="1-ContextASR-Bench：拆开“世界知识”和“细粒度词表”"><a href="#1-ContextASR-Bench：拆开“世界知识”和“细粒度词表”" class="headerlink" title="1. ContextASR-Bench：拆开“世界知识”和“细粒度词表”"></a>1. ContextASR-Bench：拆开“世界知识”和“细粒度词表”</h3><p><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2507.05727">ContextASR-Bench</a></strong>（2025-07）构建了包含 <strong>40,000 条样本、300,000+ 命名实体、覆盖 10+ 领域</strong>（如医疗、工程等）的大规模评测基准，并刻意设置三种上下文条件：</p>
+<ol>
+<li><strong>No Context</strong>（纯音频基线）；</li>
+<li><strong>Coarse-grained Context</strong>（仅提供领域标签等粗粒度背景）；</li>
+<li><strong>Fine-grained Context</strong>（提供具体术语与实体列表）。</li>
+</ol>
+<p>评测清晰展示了 Speech LLM &#x2F; LALM 相比传统无上下文小模型（如原版 Whisper）的优势来源：一方面来自大模型本身庞大的世界知识与拼写先验（即便只给粗粒度领域提示就能大幅降低实体拼错），另一方面来自对细粒度术语提示的上下文利用能力。这也提醒团队做选型评测时，必须区分**“模型靠常识本来就认识的专名”<strong>和</strong>“模型训练语料里根本没有的私域新词”**——前者测的是世界知识，后者才是真正的在线热词偏置能力。</p>
+<h3 id="2-Huber-Waibel（2026-08）：Speech-LLM-的三大脆弱点"><a href="#2-Huber-Waibel（2026-08）：Speech-LLM-的三大脆弱点" class="headerlink" title="2. Huber &amp; Waibel（2026-08）：Speech LLM 的三大脆弱点"></a>2. Huber &amp; Waibel（2026-08）：Speech LLM 的三大脆弱点</h3><p>Christian Huber 与 Alexander Waibel 的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2608.05759">How to Recognize New Words: A Comparison Between Context Biasing Methods and Speech LLMs</a></strong> 直接把基于 Whisper 扩展的<strong>专用上下文偏置方法</strong>与原生 <strong>Prompt Speech LLM</strong>（如 Qwen 系列语音大模型）放在同一擂台对照，得出了极具警醒意义的工程结论：</p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>专用上下文偏置（如 Whisper 扩展）</th>
+<th>原生 Prompt Speech LLM</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>偏置词 WER 降幅与通用词保护</td>
+<td>最高可将偏置词 WER 相对降低 <strong>88%</strong>，且几乎不伤周边普通词</td>
+<td>在干净朗读语音（如 LibriSpeech）上表现很强</td>
+</tr>
+<tr>
+<td>朗读 vs 自发口语泛化</td>
+<td>跨风格表现相对稳定</td>
+<td>在自发&#x2F;真实对话语音（如 Earnings-21、Yodas）上泛化明显变弱</td>
+</tr>
+<tr>
+<td>干扰词数量（Distractor Count）敏感度</td>
+<td>面对噪声与较大词表更稳健</td>
+<td>干扰词一增多，性能快速退化或出现过偏置</td>
+</tr>
+<tr>
+<td>Prompt 词表顺序敏感度</td>
+<td>结构化词表机制，对输入顺序不敏感</td>
+<td><strong>改变 Prompt 中热词排列顺序即可导致识别波动</strong></td>
+</tr>
+</tbody></table>
+<p>这篇实证研究基本终结了“大模型 Prompt 一把梭替代所有热词工程”的幻想：<strong>原生 Speech LLM 是极强的语义纠偏与世界知识引擎，但它对提示词的信噪比、词表长度和排列顺序高度敏感；没有前置检索&#x2F;过滤层兜底，或者没有经过 RL 偏置对齐，它在复杂口语和大词表场景下远不如专用偏置稳健。</strong></p>
+<hr>
+<h2 id="最小抽象"><a href="#最小抽象" class="headerlink" title="最小抽象"></a>最小抽象</h2><p>要把上述 15 篇论文与工程实践放进同一套可诊断的系统框架里，可以将热词 ASR 的运行链路抽象为四个职责清晰的层级：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">全量热词库 / 领域文档 / 多轮历史语音与文本</span><br><span class="line">                  ↓</span><br><span class="line">  [1. 候选供给与表示]  文本词表 / 常见词线索 / 预合成音频 / 前缀树索引</span><br><span class="line">                  ↓</span><br><span class="line">  [2. 声学或误差门控检索]  BR-ASR / CLAR / VISH-ASR / Error-Aware 筛选 Top-k</span><br><span class="line">                  ↓</span><br><span class="line">  [3. 偏置融合与对齐解码]  Prompt + RL(RLBR/GRPO) / 动态短语词表 / Streaming CTC-WS</span><br><span class="line">                  ↓</span><br><span class="line">  [4. 校准与可观测账本]  置信度激活阈值 / 过偏置审计 / B-WER 与 U-WER 分桶监控</span><br></pre></td></tr></table></figure>
+
+<p>按这张抽象图定位，前面各类论文的边界一目了然：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>核心问题</th>
+<th>代表论文落点</th>
+<th>如果这一层失效，会表现为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>候选供给与表示</td>
+<td>热词怎么表达才能和声音对得上？</td>
+<td>常见词线索（IBM）、TTS 音频表示（Hou et al.）、多模态历史（MM-ContextASR）</td>
+<td>生造词、中英混说缩写根本无法匹配到声学片段</td>
+</tr>
+<tr>
+<td>声学&#x2F;误差门控检索</td>
+<td>从十万词中留下哪十几个？</td>
+<td>BR-ASR、CLAR、VISH-ASR、Error-Aware Selective Retrieval</td>
+<td>漏召回导致后端无词可抄；过召回导致后端被干扰词淹没</td>
+</tr>
+<tr>
+<td>偏置融合与对齐解码</td>
+<td>模型何时听声音、何时听热词？</td>
+<td>RLBR、GLCLAP+GRPO、Dynamic Vocabulary、LLM-HB、Streaming CTC-WS</td>
+<td>要么无视热词，要么过偏置改坏普通词，或流式跨块截断</td>
+</tr>
+<tr>
+<td>校准与可观测账本</td>
+<td>上线后怎么确认没有顾此失彼？</td>
+<td>ContextASR-Bench、Huber &amp; Waibel 对照协议</td>
+<td>整体 WER 看似微涨微跌，线上却频发“把普通词硬改成奇葩热词”的客诉</td>
+</tr>
+</tbody></table>
+<h2 id="小样本推演"><a href="#小样本推演" class="headerlink" title="小样本推演"></a>小样本推演</h2><p>以下 5 组原创排障推演情境（非论文实测值），用来把上述机制转化成可执行的定位顺序：</p>
+<ol>
+<li><strong>情境一：强同音冲突（用户说“青光眼检查”，词表里有“清光言”某品牌名）。</strong><br>先检查第 2 层检索是否把同音品牌词高分召回，再检查第 3 层模型是否结合医学上下文拒绝替换。如果句意已经明确是眼科检查却仍被强改成品牌名，说明系统存在<strong>过偏置（U-WER 受损）</strong>，应提高置信度激活门槛或在 RL 奖励中加重非偏置词惩罚，而不是继续加大热词权重。</li>
+<li><strong>情境二：大词表退化（50 个热词时 B-WER 很低，扩到 5,000 个后召回腰斩）。</strong><br>按 Huber &amp; Waibel 的实证结论，先排查是不是把未过滤词表直接塞进了 Prompt 或注意力层导致干扰过载。对照“手工只给 10 个包含真词的候选（Oracle Top-10）”与“全量 5,000 词检索后的 Top-10”：如果 Oracle 很好而全量很差，瓶颈就在第 2 层检索召回（R@10 &#x2F; Best-F1），优先升级 CLAR &#x2F; BR-ASR &#x2F; VISH-ASR，而不是去重训解码器。</li>
+<li><strong>情境三：中英混说生造专名（用户说“帮我查一下 Qwen-Omni 和 Triton 的延迟”）。</strong><br>若被识别成中文近音乱码，先看一编文本或 CTC 后验里是否还保留了英文音节特征。如果一编文本已经完全中文化，纯文本假设 RAG 很难救回来——要么换成保留帧级声学证据的 VISH-ASR &#x2F; CLAR，要么在编码器侧补足类似 LLM-HB 的语种切换适应能力，或为生造词补入常见词声学线索。</li>
+<li><strong>情境四：实时流式跨块切词（热词“赛博朋克”刚好前两字在 Chunk t、后两字在 Chunk t+1）。</strong><br>普通逐块后处理会在 Chunk t 结束时提前锁死错误文本。需要核对是否维护了跨块活跃匹配状态（Stateful Token Passing），并记录“首次出现正确热词的延迟”与“已展示文本被撤回改写的次数（flicker rate）”。</li>
+<li><strong>情境五：多轮对话纠错（第一轮把人名“黎明”听成“李明”，第二轮用户强调“我说的是黎明，不是李明”）。</strong><br>如果系统只把第一轮错误文本和助手复述塞进历史 Prompt，模型可能再次偏向高频“李明”。按 MM-ContextASR 的思路，检查历史上下文是否保留了原始语音或置信度标记，并对“用户显式纠正”单独建回归测试桶。</li>
+</ol>
+<h2 id="工程闭环"><a href="#工程闭环" class="headerlink" title="工程闭环"></a>工程闭环</h2><h3 id="1-数据与词表构造：别只在“必中热词”的温柔数据上训练"><a href="#1-数据与词表构造：别只在“必中热词”的温柔数据上训练" class="headerlink" title="1. 数据与词表构造：别只在“必中热词”的温柔数据上训练"></a>1. 数据与词表构造：别只在“必中热词”的温柔数据上训练</h3><p>无论做检索器训练、SFT 还是 RLBR &#x2F; GRPO 后训练，数据构造至少要覆盖四类配比：</p>
+<ul>
+<li><strong>空命中样本（Negative &#x2F; No-Bias Utterances）</strong>：提供一大堆热词，但音频里<strong>一个都没出现</strong>。这是防止模型学成“见词就抄”的最重要防线。</li>
+<li><strong>困难同音负例（Hard Phonetic Distractors）</strong>：词表里刻意塞入与音频普通词高度同音的热词（例如按拼音、编辑距离或音素混淆矩阵挖掘），专门检验抗过偏置能力。</li>
+<li><strong>词表规模与顺序扰动</strong>：训练期动态采样不同词表长度（如 0 &#x2F; 20 &#x2F; 100 &#x2F; 500）并随机打乱热词排列顺序，消除 Speech LLM 对位置和固定格式的过拟合。</li>
+<li><strong>短语级与跨语种覆盖</strong>：包含多字专名、英文缩写、数字代号及中英混说，避免只测英文单词级热词。</li>
+</ul>
+<h3 id="2-评测矩阵：先锁-U-WER-退化预算，再比-B-WER-和时延"><a href="#2-评测矩阵：先锁-U-WER-退化预算，再比-B-WER-和时延" class="headerlink" title="2. 评测矩阵：先锁 U-WER 退化预算，再比 B-WER 和时延"></a>2. 评测矩阵：先锁 U-WER 退化预算，再比 B-WER 和时延</h3><p>建议团队建立如下最小评测矩阵，并在独立开发集冻结超参&#x2F;阈值后再跑测试集：</p>
+<table>
+<thead>
+<tr>
+<th>评测切片</th>
+<th>受控变量</th>
+<th>必报指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>词表规模扩展</td>
+<td><code>N = 0 / 50 / 500 / 2,000 / 20,000+</code></td>
+<td>B-WER、U-WER、整体 WER、检索 R@k 与 p95 延迟</td>
+</tr>
+<tr>
+<td>空热词抗误触</td>
+<td>音频不含任何目标词，词表含 50–500 个近音干扰词</td>
+<td>误触发率（False Trigger Rate）、U-WER 绝对退化量</td>
+</tr>
+<tr>
+<td>口语风格迁移</td>
+<td>朗读语音 vs 自发对话 &#x2F; 会议 &#x2F; 带口音远场</td>
+<td>B-WER 降幅对比（验证是否存在朗读过拟合）</td>
+</tr>
+<tr>
+<td>提示词稳定性</td>
+<td>固定词表，随机打乱热词顺序 3–5 次</td>
+<td>指标均值与方差（检验 Prompt 顺序敏感度）</td>
+</tr>
+<tr>
+<td>实时流式边界</td>
+<td>固定热词，改变 chunk 大小与提交窗口</td>
+<td>最终 B-WER、首字&#x2F;提交延迟 p50&#x2F;p95、文本回退闪烁率</td>
+</tr>
+<tr>
+<td>域外零样本词</td>
+<td>训练期从未出现的新专名 &#x2F; 缩写 &#x2F; 语码转换词</td>
+<td>零样本实体 Recall &#x2F; Precision &#x2F; F1</td>
+</tr>
+</tbody></table>
+<p>上线评审前建议必做三组消融：</p>
+<ol>
+<li><strong>空词表基线</strong>：确认无热词时的真实底座能力；</li>
+<li><strong>错词表 &#x2F; 乱序对照</strong>：把真热词换成近音干扰词或打乱顺序，确认 U-WER 不崩且结果稳定；</li>
+<li><strong>检索 Oracle 上界</strong>：直接把真热词 + 少量干扰词喂给后端，一眼定位误差到底出在“前端没检出来”还是“后端检出来了却不用”。</li>
+</ol>
+<h3 id="3-落地选型建议：按业务约束匹配路线"><a href="#3-落地选型建议：按业务约束匹配路线" class="headerlink" title="3. 落地选型建议：按业务约束匹配路线"></a>3. 落地选型建议：按业务约束匹配路线</h3><table>
+<thead>
+<tr>
+<th>业务场景</th>
+<th>首选组合方案</th>
+<th>为什么这样选</th>
+<th>主要风险控制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实时流式、低算力&#x2F;端侧、已有 CTC&#x2F;Transducer</td>
+<td><strong>Streaming CTC-WS</strong> 或 <strong>SeACo-Paraformer</strong></td>
+<td>免重训或轻量外挂，毫秒级增量提交，不引入大模型延迟</td>
+<td>严格调优置信度提交窗口，监控文本闪烁率</td>
+</tr>
+<tr>
+<td>离线&#x2F;准实时 Speech LLM、词库 50 词以内</td>
+<td><strong>原生 Prompt（如 Qwen3-ASR）+ RL 偏置对齐（RLBR）</strong></td>
+<td>结构最简，兼顾自由格式背景文本与世界知识</td>
+<td>必测空命中样本与词序打乱方差，防过偏置</td>
+</tr>
+<tr>
+<td>Speech LLM、词库数千至数十万</td>
+<td><strong>前置检索（VISH-ASR &#x2F; BR-ASR &#x2F; CLAR）+ RL 对齐 LLM</strong></td>
+<td>用前端 99%+ 剪枝保护 LLM 注意力与时延</td>
+<td>同时监控检索 R@k 与后端 B-WER&#x2F;U-WER，避免两阶段误差叠加</td>
+</tr>
+<tr>
+<td>无法重训模型、垂直行业（医疗&#x2F;金融&#x2F;空管）离线高精</td>
+<td><strong>Error-Aware Selective Retrieval</strong> 或 <strong>VISH-ASR + 闭源&#x2F;开源 SpeechLLM</strong></td>
+<td>零训练成本快速接入外部术语库</td>
+<td>评估二遍推理成本，抽检“一编高置信错听”漏检率</td>
+</tr>
+<tr>
+<td>多轮语音助手、用户频繁纠正专名</td>
+<td><strong>多模态历史（MM-ContextASR 思路）+ 会话级动态热词池</strong></td>
+<td>打破纯文本历史错误传播，保留口音线索</td>
+<td>控制历史音频窗口长度，防止长对话显存与延迟失控</td>
+</tr>
+</tbody></table>
+<h2 id="直接结论"><a href="#直接结论" class="headerlink" title="直接结论"></a>直接结论</h2><p>2025–2026 年热词 ASR 的最大进展，是把“热词偏置”从单一的解码加权技巧，拆解成了一套可独立优化、可定量诊断的系统工程：<strong>前端靠局部声学对齐或帧级 CTC-Viterbi 把超大词表压缩到极高信噪比，后端靠短语级动态词表与偏置奖励强化学习（RLBR &#x2F; GRPO）同时守住热词召回与通用词底线，边界场景则通过流式状态传递、语种感知与多模态上下文补齐短板。</strong></p>
+<p>对实际项目，最务实的落地顺序不是一上来魔改底座模型，而是分三步走：第一步先搭起含空命中、近音干扰、词表规模梯度与乱序测试的评测集，用 Oracle 对照分清瓶颈在前端检索还是后端解码；第二步在十万级词库下优先引入免训练 CTC-Viterbi（VISH-ASR）或轻量对比检索（BR-ASR &#x2F; CLAR）做候选压缩；第三步若后端采用 Speech LLM 且仍存在忽略热词或过偏置，再引入 RLBR &#x2F; GRPO 偏置奖励后训练。<strong>把“筛得准、抄得对、不乱改”三件事分开衡量，热词系统才算真正可控。</strong></p>
+<p>下一步阅读：</p>
+<ul>
+<li><a href="/2026/06/10/Speech-LLM-Audio-Token-Alignment/">Speech LLM 音频与文本 Token 对齐：架构、帧率与工程取舍</a></li>
+<li><a href="/2026/06/10/ASR-Noise-Structured-Extraction-Evaluation/">带噪声 ASR 下游结构化抽取评测：把转写误差与抽取误差拆开</a></li>
+<li><a href="/2026/09/28/Full-Duplex-Speech-Interaction-Survey-2026-09/">语音全双工交互近两月论文综述：从同时听说到理解插话、恢复现场与完成任务</a></li>
+<li><a href="/2026/09/28/Full-Duplex-VAD-Noise-Robustness-Target-Speaker/">全双工语音中的 VAD：从抗噪检测到目标说话人聚焦</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/RAG/" rel="tag"># RAG</a>
+              <a href="/tags/ASR/" rel="tag"># ASR</a>
+              <a href="/tags/Speech/" rel="tag"># Speech</a>
+              <a href="/tags/Survey/" rel="tag"># Survey</a>
+              <a href="/tags/Contextual-Biasing/" rel="tag"># Contextual Biasing</a>
+              <a href="/tags/Hotword/" rel="tag"># Hotword</a>
+              <a href="/tags/Speech-LLM/" rel="tag"># Speech LLM</a>
+              <a href="/tags/RL/" rel="tag"># RL</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/01/Agent-Engineering-Radar-2026-12-01/" rel="prev" title="【Agent Engineering Radar】2026-12-01 Agent 工程技术雷达">
+                  <i class="fa fa-angle-left"></i> 【Agent Engineering Radar】2026-12-01 Agent 工程技术雷达
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments giscus-container">
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+        data-repo="fclearner/fclearner.github.io"
+        data-repo-id="MDEwOlJlcG9zaXRvcnkxOTQwMTgyMjk="
+        data-category="Announcements"
+        data-category-id="DIC_kwDOC5B7tc4C-7pW"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+  </script>
+</div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Alan Fang</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

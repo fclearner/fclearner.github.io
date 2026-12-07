@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/AlanFangicon32X32.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/AlanFangicon16X16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"alanfangblog.com","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":false,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":true,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本期观察窗口为 11 月 3 日至 11 月 17 日。四条一手公开信号共同指向同一件事：Agent 工程的成熟不只在于更会调用工具，而在于能更可靠地限制工具、恢复执行并接受策略审查。优先将升级转化为补丁、回归测试和可审计的运行约束。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【Agent Engineering Radar】2026-11-17 Agent 工程技术雷达">
+<meta property="og:url" content="https://alanfangblog.com/2026/11/17/Agent-Engineering-Radar-2026-11-17/index.html">
+<meta property="og:site_name" content="AlanFangBlog">
+<meta property="og:description" content="本期观察窗口为 11 月 3 日至 11 月 17 日。四条一手公开信号共同指向同一件事：Agent 工程的成熟不只在于更会调用工具，而在于能更可靠地限制工具、恢复执行并接受策略审查。优先将升级转化为补丁、回归测试和可审计的运行约束。">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-17T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-17T02:49:00.556Z">
+<meta property="article:author" content="Alan Fang">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Engineering">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="Observability">
+<meta property="article:tag" content="Security">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://alanfangblog.com/2026/11/17/Agent-Engineering-Radar-2026-11-17/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://alanfangblog.com/2026/11/17/Agent-Engineering-Radar-2026-11-17/","path":"2026/11/17/Agent-Engineering-Radar-2026-11-17/","title":"【Agent Engineering Radar】2026-11-17 Agent 工程技术雷达"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>【Agent Engineering Radar】2026-11-17 Agent 工程技术雷达 | AlanFangBlog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">AlanFangBlog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#This-Week%E2%80%99s-Signal"><span class="nav-number">1.</span> <span class="nav-text">This Week’s Signal</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Adopt"><span class="nav-number">2.</span> <span class="nav-text">Adopt</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Trial"><span class="nav-number">3.</span> <span class="nav-text">Trial</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Watch"><span class="nav-number">4.</span> <span class="nav-text">Watch</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Hold-Risks"><span class="nav-number">5.</span> <span class="nav-text">Hold&#x2F;Risks</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Practical-Stack-Adjustments"><span class="nav-number">6.</span> <span class="nav-text">Practical Stack Adjustments</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A6%81%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">7.</span> <span class="nav-text">要解决的问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%B0%8F%E6%8A%BD%E8%B1%A1"><span class="nav-number">8.</span> <span class="nav-text">最小抽象</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E9%97%AD%E7%8E%AF"><span class="nav-number">9.</span> <span class="nav-text">工程闭环</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BB%E7%BA%BF%E5%88%A4%E6%96%AD"><span class="nav-number">10.</span> <span class="nav-text">主线判断</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%B4%E6%8E%A5%E7%BB%93%E8%AE%BA"><span class="nav-number">11.</span> <span class="nav-text">直接结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E6%A0%B7%E6%9C%AC%E6%8E%A8%E6%BC%94"><span class="nav-number">12.</span> <span class="nav-text">小样本推演</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E6%9D%A5%E6%BA%90"><span class="nav-number">13.</span> <span class="nav-text">参考来源</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Alan Fang</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">43</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">categories</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">56</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://alanfangblog.com/2026/11/17/Agent-Engineering-Radar-2026-11-17/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Alan Fang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AlanFangBlog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="【Agent Engineering Radar】2026-11-17 Agent 工程技术雷达 | AlanFangBlog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          【Agent Engineering Radar】2026-11-17 Agent 工程技术雷达
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-11-17 09:00:00 / Modified: 10:49:00" itemprop="dateCreated datePublished" datetime="2026-11-17T09:00:00+08:00">2026-11-17</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本期观察窗口为 11 月 3 日至 11 月 17 日。四条一手公开信号共同指向同一件事：Agent 工程的成熟不只在于更会调用工具，而在于能更可靠地限制工具、恢复执行并接受策略审查。优先将升级转化为补丁、回归测试和可审计的运行约束。</p>
+<span id="more"></span>
+
+<h2 id="This-Week’s-Signal"><a href="#This-Week’s-Signal" class="headerlink" title="This Week’s Signal"></a>This Week’s Signal</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>新信号</th>
+<th>工程意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11 月 8 日</td>
+<td>OpenAI Agents SDK Python 0.24.0-alpha.7</td>
+<td>原生会话加入自有存储、工具效果协调、预算与 MCP 资源接口，但仍为预发布版本。[1]</td>
+</tr>
+<tr>
+<td>11 月 11 日</td>
+<td>MCP Servers 2.4.0</td>
+<td>filesystem、git、fetch server 修复六项漏洞，包含路径竞态与不可信仓库配置执行风险。[2]</td>
+</tr>
+<tr>
+<td>11 月 11 日</td>
+<td>Microsoft Foundry Toolkit 1.6.20</td>
+<td>Agent Builder 在创建和部署阶段显示适用的 Azure Policy 限制。[3]</td>
+</tr>
+<tr>
+<td>11 月 14 日</td>
+<td>LangGraph 1.2.22</td>
+<td>子图流式传递与检查点组件更新，且针对宽状态、pending write 与 runner 停止路径做了性能改进。[4]</td>
+</tr>
+</tbody></table>
+<p>以下分区是基于公开发布说明的工程判断，不代表任何本地系统已经升级。</p>
+<h2 id="Adopt"><a href="#Adopt" class="headerlink" title="Adopt"></a>Adopt</h2><p><strong>先升级暴露给 Agent 的 MCP 参考 server。</strong> MCP Servers 2.4.0 修复了 filesystem 的符号链接竞态与特殊文件读取风险，也阻止 git server 被不可信仓库 <code>.git/config</code> 驱动执行外部程序；发布说明要求 filesystem 升至 2.3.0、git&#x2F;fetch 升至 2026.11.11。[2] 这是明确的安全修复，成熟度高；风险是只升级客户端而遗漏独立部署的 server 镜像。下一步：盘点运行中的 MCP server 包和容器 digest，完成版本锁定与补丁验证，并在临时目录、不可信仓库和内网地址三类用例上回归测试。</p>
+<h2 id="Trial"><a href="#Trial" class="headerlink" title="Trial"></a>Trial</h2><p><strong>以“自有存储 + 效果对账”试验长会话。</strong> OpenAI Agents SDK Python 的 0.24.0-alpha.7 增加 <code>CustomStorage</code>、恢复前对不确定工具效果的协调、<code>RunBudget</code> 以及 MCP 资源&#x2F;提示读取接口；同时将环境默认写入策略改为 <code>strict</code>，并改名了 MCP 审批模式。[1] 这套能力很贴近可恢复 Agent 的需要，但仍处预览期，兼容性和执行器差异是主要风险。下一步：用非敏感任务在隔离环境中验证“写入一次、恢复不重放、超预算拒绝后续请求”，并显式配置审批模式与 write policy，勿依赖旧默认值。</p>
+<p><strong>将策略结果纳入部署前证据。</strong> Foundry Toolkit 1.6.20 已在 Agent Builder 的创建、部署流程展示容器镜像与 registry 等 Azure Policy 限制。[3] 这适合把治理前移到开发环境；风险是 UI 中的非阻断提示被当作已经强制执行。下一步：将相同 policy 的评估结果导出或在 CI&#x2F;API 层复核，记录策略版本、判定时间和放行人，再允许高权限 Agent 进入部署阶段。</p>
+<h2 id="Watch"><a href="#Watch" class="headerlink" title="Watch"></a>Watch</h2><p><strong>观察运行时优化是否改善真实的恢复尾延迟。</strong> LangGraph 1.2.22 修正了调用方流式消费子图的线程路径，并对宽状态、pending write 和 runner 停止条件做了优化，同时发布 checkpoint 4.3.2 与 postgres checkpoint 3.2.1。[4] 这是稳定线的常规发布，值得在负载测试中试用；风险是吞吐改善掩盖 checkpoint 一致性或取消语义问题。下一步：对比升级前后的 p95 恢复时间、重复写入数和取消后残留任务数，达标后再扩大范围。</p>
+<h2 id="Hold-Risks"><a href="#Hold-Risks" class="headerlink" title="Hold&#x2F;Risks"></a>Hold&#x2F;Risks</h2><ul>
+<li><strong>不要把 MCP server 当成天然安全的本地工具。</strong> 本周修复说明证明，路径、Git 配置与网络获取都是明确攻击面。[2]</li>
+<li><strong>不要把预发布的会话恢复直接用于不可逆业务。</strong> 自有存储与不确定效果协调需要应用自己定义对账和补偿边界。[1]</li>
+<li><strong>不要以 IDE 提示替代策略门禁。</strong> 可见的 policy finding 应对应可重复执行、可审计的部署检查。[3]</li>
+<li><strong>不要只测正常结束。</strong> 流式子图、pending write、取消与恢复需作为同一组故障注入场景验证。[4]</li>
+</ul>
+<h2 id="Practical-Stack-Adjustments"><a href="#Practical-Stack-Adjustments" class="headerlink" title="Practical Stack Adjustments"></a>Practical Stack Adjustments</h2><h2 id="要解决的问题"><a href="#要解决的问题" class="headerlink" title="要解决的问题"></a>要解决的问题</h2><p>当 Agent 在调用 MCP 工具、写入会话存储并在中断后恢复时，团队能否证明补丁已覆盖、策略允许、且同一副作用不会被重放？</p>
+<h2 id="最小抽象"><a href="#最小抽象" class="headerlink" title="最小抽象"></a>最小抽象</h2><p>为工具调用记录 <code>run_id</code>、<code>tool_version</code>、<code>policy_decision_id</code>、<code>approval_id</code>、<code>effect_receipt</code>、<code>checkpoint_id</code> 与 <code>reconciliation_state</code>。这些字段进入 trace；不记录令牌、完整提示词或业务载荷。</p>
+<h2 id="工程闭环"><a href="#工程闭环" class="headerlink" title="工程闭环"></a>工程闭环</h2><ol>
+<li>以 SBOM 或锁文件清单盘点 MCP server，并为已修复版本设置阻断性部署门槛。</li>
+<li>执行前绑定 policy decision、审批和工具版本；执行后写入可去重的 effect receipt。</li>
+<li>恢复会话前先对账 receipt 与 checkpoint；状态不明时转人工或补偿，不自动重放。</li>
+<li>在压测中覆盖流式子图、宽状态、pending write、取消和重连，并持续记录尾延迟与残留任务。</li>
+</ol>
+<h2 id="主线判断"><a href="#主线判断" class="headerlink" title="主线判断"></a>主线判断</h2><p>本周应优先投资“可验证的恢复安全性”。MCP 的补丁属于立即行动项；会话存储和运行时优化则应在可回滚的试验环境中，用效果对账、策略证据与故障注入决定是否扩大采用。</p>
+<h2 id="直接结论"><a href="#直接结论" class="headerlink" title="直接结论"></a>直接结论</h2><p>四条信号达到发布门槛，维持周更。先完成 MCP server 版本盘点与漏洞回归；随后以一个低风险工作流验证 Agents SDK 的自有存储恢复和 LangGraph 的取消&#x2F;检查点表现；将 Agent 部署前的 policy 结果纳入可审计门禁。</p>
+<p>下一步阅读：先核对 MCP Servers 2.4.0 覆盖的部署清单，再用临时目录和不可信 Git 仓库演练一次“补丁后调用、取消、恢复、对账”的完整路径。</p>
+<h2 id="小样本推演"><a href="#小样本推演" class="headerlink" title="小样本推演"></a>小样本推演</h2><p>假设一个代码整理 Agent 读取不可信仓库并请求写入临时目录。执行前，网关记录 MCP server 版本和 policy decision；执行后，写入 <code>effect_receipt</code>。若流式 run 在写入后断开，恢复器先用 receipt 对账：已确认的写入不再重放，状态不明则转人工。此时 filesystem 和 git server 都必须在已修复版本，且旧审批不得跨 run 复用。这个小场景同时覆盖本周最重要的补丁、恢复和策略边界。</p>
+<h2 id="参考来源"><a href="#参考来源" class="headerlink" title="参考来源"></a>参考来源</h2><ol>
+<li><a target="_blank" rel="noopener" href="https://github.com/openai/openai-agents-python/releases/tag/v0.24.0-alpha.7">OpenAI Agents SDK Python 0.24.0-alpha.7 发布说明</a>，2026-11-08。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.4.0">MCP 官方 Servers 2.4.0 发布说明</a>，2026-11-11。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/microsoft/foundry-dev-tools/blob/main/WHATS_NEW.md">Microsoft Foundry Toolkit for VS Code 1.6.20 更新说明</a>，2026-11-11。</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/langchain-ai/langgraph/releases/tag/1.2.22">LangGraph 1.2.22 发布说明</a>，2026-11-14。</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/Engineering/" rel="tag"># Engineering</a>
+              <a href="/tags/MCP/" rel="tag"># MCP</a>
+              <a href="/tags/Observability/" rel="tag"># Observability</a>
+              <a href="/tags/Security/" rel="tag"># Security</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/10/Agent-Engineering-Radar-2026-11-10/" rel="prev" title="【Agent Engineering Radar】2026-11-10 Agent 工程技术雷达">
+                  <i class="fa fa-angle-left"></i> 【Agent Engineering Radar】2026-11-10 Agent 工程技术雷达
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/11/24/Agent-Engineering-Radar-2026-11-24/" rel="next" title="【Agent Engineering Radar】2026-11-24 Agent 工程技术雷达">
+                  【Agent Engineering Radar】2026-11-24 Agent 工程技术雷达 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments giscus-container">
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+        data-repo="fclearner/fclearner.github.io"
+        data-repo-id="MDEwOlJlcG9zaXRvcnkxOTQwMTgyMjk="
+        data-category="Announcements"
+        data-category-id="DIC_kwDOC5B7tc4C-7pW"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+  </script>
+</div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Alan Fang</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
