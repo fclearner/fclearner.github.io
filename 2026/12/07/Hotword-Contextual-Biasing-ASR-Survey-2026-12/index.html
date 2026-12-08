@@ -27,8 +27,13 @@
 <meta property="og:site_name" content="AlanFangBlog">
 <meta property="og:description" content="在通用语音识别榜单上，现代端到端 ASR 和语音大模型（Speech LLM）的字错率已经压得很低；但只要放进真实业务里，用户念出一个人名、项目代号、医学缩写或中英混杂的新词，模型依然很容易把它听成高频同音词。把热词表直接塞进 Prompt 看似简单，可一旦词表涨到几千上万条，模型要么干脆无视提示，要么开始“见词就抄”，把原本正常的普通词也强行改写成热词。 这两个现象概括了 2025–2026 年">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig1-paradigm-evolution.svg">
+<meta property="og:image" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig2-retrieval-compression.svg">
+<meta property="og:image" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig3-rlbr-grpo-alignment.svg">
+<meta property="og:image" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig4-streaming-and-search-asr.svg">
+<meta property="og:image" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig5-unified-runtime-architecture.svg">
 <meta property="article:published_time" content="2026-12-07T11:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-07T12:15:35.763Z">
+<meta property="article:modified_time" content="2026-12-08T03:38:44.277Z">
 <meta property="article:author" content="Alan Fang">
 <meta property="article:tag" content="ASR">
 <meta property="article:tag" content="Contextual Biasing">
@@ -39,6 +44,7 @@
 <meta property="article:tag" content="Speech LLM">
 <meta property="article:tag" content="Survey">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig1-paradigm-evolution.svg">
 
 
 <link rel="canonical" href="https://alanfangblog.com/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/">
@@ -242,9 +248,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2026-12-07 19:30:00 / Modified: 20:15:35" itemprop="dateCreated datePublished" datetime="2026-12-07T19:30:00+08:00">2026-12-07</time>
+      <time title="Created: 2026-12-07 19:30:00" itemprop="dateCreated datePublished" datetime="2026-12-07T19:30:00+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-08 11:38:44" itemprop="dateModified" datetime="2026-12-08T11:38:44+08:00">2026-12-08</time>
     </span>
 
   
@@ -329,6 +341,7 @@
 </tbody></table>
 <p>一个常见误区是把“词表里有这个词且句子里真出现了”当成唯一测试条件。<strong>如果评测集里每句话都必然命中热词，模型只要学会“尽可能往词表里硬套”，就能在指标上占便宜；真正的压力测试必须包含大量无关干扰词和完全不含热词的空样本。</strong></p>
 <h2 id="范式演进：从传统偏置到-Speech-LLM-时代的分水岭"><a href="#范式演进：从传统偏置到-Speech-LLM-时代的分水岭" class="headerlink" title="范式演进：从传统偏置到 Speech LLM 时代的分水岭"></a>范式演进：从传统偏置到 Speech LLM 时代的分水岭</h2><p>在进入 2025–2026 年论文之前，有必要把此前四代代表范式放在同一张坐标系里。它们并没有被完全淘汰，反而各自变成了今天新架构里的子模块：</p>
+<p><img src="/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig1-paradigm-evolution.svg" alt="热词 ASR 四代技术范式演进全景"></p>
 <table>
 <thead>
 <tr>
@@ -540,6 +553,7 @@
 </tbody></table>
 <hr>
 <h2 id="路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”"><a href="#路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”" class="headerlink" title="路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”"></a>路线一：大词表检索与候选压缩——把“十万热词”压成“十几个高信噪比候选”</h2><p>当业务词库里躺着几万个商品 SKU、医生姓名或金融标的名称时，任何端到端模型都不可能靠“全量注入”正常工作。2025–2026 年的检索路线围绕一个核心矛盾展开：<strong>粗筛太弱会漏掉目标词，粗筛太宽会把大量同音干扰词放进后端解码器。</strong></p>
+<p><img src="/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig2-retrieval-compression.svg" alt="十万级大词表压缩：五种候选检索与过滤路线对比"></p>
 <p>五篇代表工作刚好给出了五种不同的声学—文本对齐思路：</p>
 <table>
 <thead>
@@ -607,6 +621,7 @@
 <p>论文在 LibriSpeech 上报告总体 WER 相对下降 <strong>28.31%</strong>、热词短语 WER 相对下降 <strong>72.04%</strong>；在中文 WenetSpeech 上总体 WER 相对下降 <strong>23.49%</strong>、热词短语 WER 相对下降 <strong>75.69%</strong>。它清晰地提示了一个建模原则：<strong>热词在语义和业务上都是短语级实体，尽可能在激活判定上保持短语完整性，能明显减少“只对一半”的拼写错误。</strong></p>
 <h3 id="2-强化学习对齐：为什么-RLBR-和-GLCLAP-GRPO-能同时压低-B-WER-且不伤-U-WER"><a href="#2-强化学习对齐：为什么-RLBR-和-GLCLAP-GRPO-能同时压低-B-WER-且不伤-U-WER" class="headerlink" title="2. 强化学习对齐：为什么 RLBR 和 GLCLAP+GRPO 能同时压低 B-WER 且不伤 U-WER"></a>2. 强化学习对齐：为什么 RLBR 和 GLCLAP+GRPO 能同时压低 B-WER 且不伤 U-WER</h3><p>2025 年底到 2026 年初，热词 ASR 最具代表性的突破来自将 <strong>GRPO 类序列级强化学习</strong> 引入 Speech LLM 上下文偏置。原因很简单：标准交叉熵 SFT 对句子里每个 token 施加均等损失，但一条 20 字的语音里热词往往只有 2 个字；为了压住热词误差去增大热词数据比例，又容易破坏模型原有的通用语音分布。</p>
 <p>微软 Core AI 发表于 ICASSP 2026 的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2601.13409">RLBR</a></strong>（Reinforcement Learning with Biasing Rewards）给出了非常干净的形式化方案，包含两个关键组件：</p>
+<p><img src="/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig3-rlbr-grpo-alignment.svg" alt="RLBR 偏置偏好奖励与 Reference-Aware GRPO 机制"></p>
 <ol>
 <li><strong>偏置词偏好奖励（Biasing Words Preferred Reward）</strong>：在计算采样输出 <code>o_i</code> 与参考文本 <code>o*</code> 的编辑距离奖励时，显式加重偏置词上的匹配收益&#x2F;错误惩罚：<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">r_i = -EditDist(o*, o_i) + lambda * BiasMatchOrWeightedGain(o*, o_i)</span><br></pre></td></tr></table></figure>
 这样模型在优化整句转写质量（保 U-WER）的同时，对是否准确产出目标偏置词（降 B-WER）获得明确梯度信号。</li>
@@ -648,6 +663,7 @@
 <p>论文报告该方法相比基线减少了 <strong>16.3%</strong> 的偏置词错误，并在域外数据上保持了有效增益。这条思路对缺乏完善 G2P 工程基础设施的小语种或生造品牌名场景尤其有启发，但需要留意一个工程前提：<strong>常见词线索的构造质量决定了上限</strong>——若映射出的常见词发音跨度太远，反而可能引入新的同音干扰。</p>
 <hr>
 <h2 id="路线三：走向真实边界——流式低延迟、语码转换、多轮对话与开放世界联网搜索"><a href="#路线三：走向真实边界——流式低延迟、语码转换、多轮对话与开放世界联网搜索" class="headerlink" title="路线三：走向真实边界——流式低延迟、语码转换、多轮对话与开放世界联网搜索"></a>路线三：走向真实边界——流式低延迟、语码转换、多轮对话与开放世界联网搜索</h2><p>真实语音交互很少是“单人安静环境下录完一整句、且提前备好完美热词表再识别”。2025–2026 年有五项极具代表性的工作，把热词与实体识别推向了过去最容易被回避的五个落地边界。</p>
+<p><img src="/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig4-streaming-and-search-asr.svg" alt="两大真实落地边界：Streaming CTC-WS 流式跨块 vs Search-ASR 开放世界联网"></p>
 <h3 id="1-实时流式热词：Streaming-CTC-WS-如何跨越-Chunk-边界"><a href="#1-实时流式热词：Streaming-CTC-WS-如何跨越-Chunk-边界" class="headerlink" title="1. 实时流式热词：Streaming CTC-WS 如何跨越 Chunk 边界"></a>1. 实时流式热词：Streaming CTC-WS 如何跨越 Chunk 边界</h3><p>离线 CTC-WS 虽然快且免重训，但必须等整句音频结束拿到完整后验矩阵才能搜索替换。实时会议字幕、语音助手和坐席辅助等场景等不起整句结束。台湾师范大学团队的 <strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2605.18222">Streaming CTC-WS</a></strong>（2026-05）把它改造为真正的流式即插即用模块，核心是两项机制：</p>
 <ol>
 <li><strong>跨块有状态令牌传递（Stateful Token Passing）</strong>：在连续音频块之间保留活跃的热词匹配路径状态，解决一个热词刚好横跨两个 chunk 边界而被截断漏检的问题；</li>
@@ -720,8 +736,7 @@
 <p>这篇实证研究基本终结了“大模型 Prompt 一把梭替代所有热词工程”的幻想：<strong>原生 Speech LLM 是极强的语义纠偏与世界知识引擎，但它对提示词的信噪比、词表长度和排列顺序高度敏感；没有前置检索&#x2F;过滤层兜底，或者没有经过 RL 偏置对齐，它在复杂口语和大词表场景下远不如专用偏置稳健。</strong></p>
 <hr>
 <h2 id="最小抽象"><a href="#最小抽象" class="headerlink" title="最小抽象"></a>最小抽象</h2><p>要把上述 16 篇核心工作与工程实践放进同一套可诊断的系统框架里，可以将热词 ASR 的运行链路抽象为四个职责清晰的层级：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">私域全量热词库 / 领域文档 / 多轮历史语音与文本 / 开放公网搜索（Agent）</span><br><span class="line">                  ↓</span><br><span class="line">  [1. 候选供给与表示]  文本词表 / 常见词线索 / 预合成音频 / 前缀树索引 / 搜索工具</span><br><span class="line">                  ↓</span><br><span class="line">  [2. 声学、误差或不确定性门控检索]  BR-ASR / CLAR / VISH-ASR / Error-Aware / Search-ASR</span><br><span class="line">                  ↓</span><br><span class="line">  [3. 偏置融合与对齐解码]  Prompt + RL(RLBR/GRPO) / 动态短语词表 / Streaming CTC-WS</span><br><span class="line">                  ↓</span><br><span class="line">  [4. 校准与可观测账本]  置信度激活阈值 / 过偏置审计 / B-WER、U-WER 与搜索轮次监控</span><br></pre></td></tr></table></figure>
-
+<p><img src="/2026/12/07/Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig5-unified-runtime-architecture.svg" alt="热词 ASR 统一四层运行时架构与线上故障定位地图"></p>
 <p>按这张抽象图定位，前面各类论文的边界一目了然：</p>
 <table>
 <thead>
@@ -883,8 +898,8 @@
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/ASR/" rel="tag"># ASR</a>
               <a href="/tags/RAG/" rel="tag"># RAG</a>
+              <a href="/tags/ASR/" rel="tag"># ASR</a>
               <a href="/tags/Speech/" rel="tag"># Speech</a>
               <a href="/tags/Survey/" rel="tag"># Survey</a>
               <a href="/tags/Contextual-Biasing/" rel="tag"># Contextual Biasing</a>

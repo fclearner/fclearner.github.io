@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520" role="img" aria-label="图 4  两大真实落地边界：Streaming CTC-WS 流式跨块 vs Search-ASR 开放世界联网">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B82F6"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#14B8A6"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6366F1"/>
+  </marker>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="519" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0F172A">图 4  两大真实落地边界：Streaming CTC-WS 流式跨块 vs Search-ASR 开放世界联网</text>
+<text x="28" y="60" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">上图解决“毫秒级实时流式热词截断与闪烁”，下图解决“无预置热词表时的公开长尾新词核验”</text>
+<rect x="24" y="82" width="992" height="196" rx="11" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="40" y="96" width="316" height="24" rx="12.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/><text x="198.0" y="112.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">边界 A · Streaming CTC-WS（arXiv:2605.18222）</text>
+<text x="370" y="112" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">免重训扩展至实时流式 ASR（FastConformer），平衡低延迟与低闪烁</text>
+<rect x="42" y="134" width="232" height="92" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+<rect x="52" y="144" width="86" height="20" rx="10.0" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/><text x="95.0" y="157.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Chunk t-1</text>
+<text x="154" y="158" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">“我想查一下”</text>
+<rect x="52" y="174" width="212" height="42" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<text x="158" y="199" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1E293B">已确认前缀 · 立即提交锁定</text>
+<rect x="312" y="134" width="232" height="92" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<rect x="322" y="144" width="86" height="20" rx="10.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/><text x="365.0" y="157.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Chunk t</text>
+<text x="424" y="158" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">“赛 博 …”</text>
+<rect x="322" y="174" width="212" height="42" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="428" y="199" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1E293B">热词跨块活跃匹配 · 暂缓提交</text>
+<rect x="582" y="134" width="232" height="92" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<rect x="592" y="144" width="86" height="20" rx="10.0" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/><text x="635.0" y="157.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Chunk t+1</text>
+<text x="694" y="158" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">“… 朋 克 攻略”</text>
+<rect x="592" y="174" width="212" height="42" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+<text x="698" y="199" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1E293B">完成匹配 → 在线替换并提交</text>
+<line x1="274" y1="178" x2="310" y2="178" stroke="#3B82F6" stroke-width="2" marker-end="url(#arr-blue)"/>
+<line x1="544" y1="178" x2="580" y2="178" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+<rect x="836" y="134" width="162" height="92" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="917" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">两项核心机制</text>
+<text x="917" y="178" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">1. Stateful Token Passing</text>
+<text x="917" y="195" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.2" font-weight="400" fill="#475569">   跨 chunk 保留匹配状态</text>
+<text x="917" y="214" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">2. Incremental Commit</text>
+<text x="42" y="262" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#1D4ED8">状态传递标注：热词“赛博朋克”横跨 Chunk t 与 Chunk t+1，Stateful Token Passing 保证不因切块漏检，Incremental Commitment 控制回退闪烁。</text>
+<rect x="24" y="296" width="992" height="206" rx="11" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="40" y="310" width="326" height="24" rx="12.0" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1"/><text x="203.0" y="326.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0F766E">边界 B · Search-ASR（Qwen3-Omni-30B-A3B 底座）</text>
+<text x="380" y="326" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">无预置词表时，以“听—搜—核验”自主联网解决开放世界长尾新词</text>
+<rect x="42" y="348" width="168" height="92" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="126.0" y="372" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">1. Listen 音频感知</text>
+<text x="126.0" y="396" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">听见声学近似片段</text>
+<text x="126.0" y="420" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#0F172A">“Quin 3.8 Max”</text>
+<line x1="210" y1="394" x2="230" y2="394" stroke="#14B8A6" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<rect x="232" y="348" width="176" height="92" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="320.0" y="372" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B45309">2. Trigger &amp; Search</text>
+<text x="320.0" y="396" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">识别未知实体触发搜索</text>
+<text x="320.0" y="420" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#0F172A">Web Search（≤7轮）</text>
+<line x1="408" y1="394" x2="428" y2="394" stroke="#14B8A6" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<rect x="430" y="348" width="178" height="92" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.3"/>
+<text x="519.0" y="372" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">3. Verify 跨模态核验</text>
+<text x="519.0" y="396" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">结合原始音频比对候选</text>
+<text x="519.0" y="420" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#0F172A">确认 “Qwen 3.8-Max”</text>
+<line x1="608" y1="394" x2="628" y2="394" stroke="#14B8A6" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<rect x="630" y="348" width="162" height="92" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+<text x="711.0" y="372" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#047857">4. Search RL 约束</text>
+<text x="711.0" y="396" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="400" fill="#475569">实准确 · 保真 · 少冗余</text>
+<text x="711.0" y="420" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#0F172A">EN -53.1% / ZH -25.5%</text>
+<rect x="814" y="348" width="184" height="92" rx="8" fill="#FFFFFF" stroke="#F43F5E" stroke-width="1.3"/>
+<text x="906" y="370" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#BE123C">工程边界：公网 vs 私域</text>
+<text x="906" y="393" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#047857">✓ 公开新词 → Search-ASR</text>
+<text x="906" y="413" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#BE123C">✗ 内部代号/私有 SKU →</text>
+<text x="906" y="430" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#1E293B">  仍须走私域检索/RAG</text>
+<text x="42" y="484" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#0F766E">协议注记：Search-ASR 论文在 498 英 / 395 中实体句上采用 legacy_empty_rag + Serper 联网评测，需在工程上隔离私域专词并控制网络时延与费用。</text>
+</svg>
