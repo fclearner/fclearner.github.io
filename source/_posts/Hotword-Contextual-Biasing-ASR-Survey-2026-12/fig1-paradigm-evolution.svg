@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" width="1040" height="410" role="img" aria-label="图 1  热词 ASR（Contextual Biasing）四代技术范式演进全景">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B82F6"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#14B8A6"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6366F1"/>
+  </marker>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+</defs>
+<rect x="0.5" y="0.5" width="1039" height="409" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0F172A">图 1  热词 ASR（Contextual Biasing）四代技术范式演进全景</text>
+<text x="28" y="60" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">从解码期加权、神经深偏置，走向超大词表检索对齐与开放世界联网语音 Agent</text>
+<rect x="28" y="82" width="224" height="286" rx="11" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="40" y="94" width="200" height="24" rx="12.0" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/><text x="140.0" y="110.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">第一代 · 解码浅融合</text>
+<text x="140.0" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B">早期 – 2018</text>
+<rect x="40" y="144" width="200" height="44" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="140.0" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">WFST / Shallow Fusion</text>
+<text x="140.0" y="179" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">外部 LM 路径加分</text>
+<rect x="44" y="200" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="140.0" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">声学模型输出</text>
+<line x1="140.0" y1="226" x2="140.0" y2="238" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="44" y="238" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="140.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">束搜索 + 热词图加权</text>
+<line x1="140.0" y1="264" x2="140.0" y2="276" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="44" y="276" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1"/>
+<text x="140.0" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">最终转写</text>
+<text x="42" y="334" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#047857">✓ 免重训、上线快</text>
+<text x="42" y="353" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#BE123C">△ 权重难调、易过偏置</text>
+<line x1="256" y1="225.0" x2="276" y2="225.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="280" y="82" width="224" height="286" rx="11" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="292" y="94" width="200" height="24" rx="12.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/><text x="392.0" y="110.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">第二代 · 深偏置与词检测</text>
+<text x="392.0" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B">2018 – 2024</text>
+<rect x="292" y="144" width="200" height="44" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="392.0" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">CLAS · TCPGen</text>
+<text x="392.0" y="179" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">SeACo-Paraformer · CTC-WS</text>
+<rect x="296" y="200" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+<text x="392.0" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">声学编码器</text>
+<line x1="392.0" y1="226" x2="392.0" y2="238" stroke="#3B82F6" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="296" y="238" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+<text x="392.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">偏置注意力 / 前缀树 / 词检测</text>
+<line x1="392.0" y1="264" x2="392.0" y2="276" stroke="#3B82F6" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="296" y="276" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+<text x="392.0" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">偏置后解码</text>
+<text x="294" y="334" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#047857">✓ 端到端融合、低时延</text>
+<text x="294" y="353" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#BE123C">△ 大词表注意力稀释或依赖整句</text>
+<line x1="508" y1="225.0" x2="528" y2="225.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="532" y="82" width="224" height="286" rx="11" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="544" y="94" width="200" height="24" rx="12.0" fill="#FFFFFF" stroke="#6366F1" stroke-width="1"/><text x="644.0" y="110.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4338CA">第三代 · LLM + 检索 + RL</text>
+<text x="644.0" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B">2025 – 2026</text>
+<rect x="544" y="144" width="200" height="44" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="644.0" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">BR-ASR · CLAR · VISH-ASR</text>
+<text x="644.0" y="179" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">RLBR · GLCLAP+GRPO</text>
+<rect x="548" y="200" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.1"/>
+<text x="644.0" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">十万词库 → Top-k 检索</text>
+<line x1="644.0" y1="226" x2="644.0" y2="238" stroke="#6366F1" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="548" y="238" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.1"/>
+<text x="644.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">Prompt / 动态词表注入</text>
+<line x1="644.0" y1="264" x2="644.0" y2="276" stroke="#6366F1" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="548" y="276" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.1"/>
+<text x="644.0" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">RL 偏置对齐解码</text>
+<text x="546" y="334" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#047857">✓ 十万词可扩展、兼顾 B/U-WER</text>
+<text x="546" y="353" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#BE123C">△ 仍需预置私域词库、提示敏感</text>
+<line x1="760" y1="225.0" x2="780" y2="225.0" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="784" y="82" width="224" height="286" rx="11" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="796" y="94" width="200" height="24" rx="12.0" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1"/><text x="896.0" y="110.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0F766E">第四代 · 开放世界搜索 Agent</text>
+<text x="896.0" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B">2026</text>
+<rect x="796" y="144" width="200" height="44" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="896.0" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Search-ASR (Qwen3-Omni)</text>
+<text x="896.0" y="179" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#475569">多轮 Web Search + RL</text>
+<rect x="800" y="200" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+<text x="896.0" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">音频感知 + 实体不确定触发</text>
+<line x1="896.0" y1="226" x2="896.0" y2="238" stroke="#14B8A6" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="800" y="238" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+<text x="896.0" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">自主 Web Search 查证</text>
+<line x1="896.0" y1="264" x2="896.0" y2="276" stroke="#14B8A6" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="800" y="276" width="192" height="26" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.1"/>
+<text x="896.0" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#1E293B">声学—网页证据核验</text>
+<text x="798" y="334" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#047857">✓ 摆脱静态热词表、抗新兴长尾词</text>
+<text x="798" y="353" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#BE123C">△ 多轮联网延迟、不覆盖私域词</text>
+<rect x="28" y="378" width="984" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="520.0" y="393" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#475569">核心演进方向：固定小词表 → 十万级动态检索压缩 → 强化学习防过偏置 → 开放世界自主联网查证（并非简单替代，工程常组合使用）</text>
+</svg>

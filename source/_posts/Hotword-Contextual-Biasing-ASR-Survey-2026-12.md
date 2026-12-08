@@ -41,6 +41,8 @@ tags: [Speech, ASR, Contextual Biasing, Hotword, Speech LLM, RAG, RL, Survey]
 
 在进入 2025–2026 年论文之前，有必要把此前四代代表范式放在同一张坐标系里。它们并没有被完全淘汰，反而各自变成了今天新架构里的子模块：
 
+![热词 ASR 四代技术范式演进全景](Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig1-paradigm-evolution.svg)
+
 | 阶段 / 代表工作 | 核心机制 | 优点 | 主要瓶颈 |
 | --- | --- | --- | --- |
 | 浅融合 / WFST（Shallow Fusion） | 解码束搜索阶段在语言模型或词图上给热词路径加分 | 无需重训声学模型，部署直接 | 权重难调，过重易过偏置，且难捕捉端到端声学—语义联合特征 |
@@ -119,6 +121,8 @@ tags: [Speech, ASR, Contextual Biasing, Hotword, Speech LLM, RAG, RL, Survey]
 
 当业务词库里躺着几万个商品 SKU、医生姓名或金融标的名称时，任何端到端模型都不可能靠“全量注入”正常工作。2025–2026 年的检索路线围绕一个核心矛盾展开：**粗筛太弱会漏掉目标词，粗筛太宽会把大量同音干扰词放进后端解码器。**
 
+![十万级大词表压缩：五种候选检索与过滤路线对比](Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig2-retrieval-compression.svg)
+
 五篇代表工作刚好给出了五种不同的声学—文本对齐思路：
 
 | 路线 | 代表工作 | 匹配空间 | 是否需要训练检索器 | 如何应对“短实体稀释 / 一编丢词” |
@@ -168,6 +172,8 @@ tags: [Speech, ASR, Contextual Biasing, Hotword, Speech LLM, RAG, RL, Survey]
 
 微软 Core AI 发表于 ICASSP 2026 的 **[RLBR](https://arxiv.org/abs/2601.13409)**（Reinforcement Learning with Biasing Rewards）给出了非常干净的形式化方案，包含两个关键组件：
 
+![RLBR 偏置偏好奖励与 Reference-Aware GRPO 机制](Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig3-rlbr-grpo-alignment.svg)
+
 1. **偏置词偏好奖励（Biasing Words Preferred Reward）**：在计算采样输出 `o_i` 与参考文本 `o*` 的编辑距离奖励时，显式加重偏置词上的匹配收益/错误惩罚：
    ```text
    r_i = -EditDist(o*, o_i) + lambda * BiasMatchOrWeightedGain(o*, o_i)
@@ -203,6 +209,8 @@ tags: [Speech, ASR, Contextual Biasing, Hotword, Speech LLM, RAG, RL, Survey]
 ## 路线三：走向真实边界——流式低延迟、语码转换、多轮对话与开放世界联网搜索
 
 真实语音交互很少是“单人安静环境下录完一整句、且提前备好完美热词表再识别”。2025–2026 年有五项极具代表性的工作，把热词与实体识别推向了过去最容易被回避的五个落地边界。
+
+![两大真实落地边界：Streaming CTC-WS 流式跨块 vs Search-ASR 开放世界联网](Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig4-streaming-and-search-asr.svg)
 
 ### 1. 实时流式热词：Streaming CTC-WS 如何跨越 Chunk 边界
 
@@ -279,17 +287,7 @@ Christian Huber 与 Alexander Waibel 的 **[How to Recognize New Words: A Compar
 
 要把上述 16 篇核心工作与工程实践放进同一套可诊断的系统框架里，可以将热词 ASR 的运行链路抽象为四个职责清晰的层级：
 
-```text
-私域全量热词库 / 领域文档 / 多轮历史语音与文本 / 开放公网搜索（Agent）
-                  ↓
-  [1. 候选供给与表示]  文本词表 / 常见词线索 / 预合成音频 / 前缀树索引 / 搜索工具
-                  ↓
-  [2. 声学、误差或不确定性门控检索]  BR-ASR / CLAR / VISH-ASR / Error-Aware / Search-ASR
-                  ↓
-  [3. 偏置融合与对齐解码]  Prompt + RL(RLBR/GRPO) / 动态短语词表 / Streaming CTC-WS
-                  ↓
-  [4. 校准与可观测账本]  置信度激活阈值 / 过偏置审计 / B-WER、U-WER 与搜索轮次监控
-```
+![热词 ASR 统一四层运行时架构与线上故障定位地图](Hotword-Contextual-Biasing-ASR-Survey-2026-12/fig5-unified-runtime-architecture.svg)
 
 按这张抽象图定位，前面各类论文的边界一目了然：
 
